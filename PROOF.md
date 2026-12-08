@@ -810,13 +810,15 @@ the `q-1` nonidentity complement cosets contributes `nqB`, proving (6).
 **Theorem.** If `G` is psi-divisible, then `B|A`.  Writing `A=Ba`, one has
 
 \[
- a\mid F-1,\quad F\mid n-a,\quad a<n,\quad q\mid B,
+ a>1\text{ is odd},\quad a\mid F-1,\quad F\mid n-a,
+ \quad a<n,\quad q\mid B,
  \quad p\nmid F. \tag{7}
 \]
 
 **Proof.** Since `C` and `P` are subgroups, divisibility by `B` in (6) gives
-`B|A`.  The sums of element orders of p-groups are `1` modulo `p`, so
-`a=1` modulo `p`.  As `n` is a power of `p`,
+`B|A`.  All sums of element orders are odd, so `a` is odd; also `a>1`
+because `C<P`.  The sums for p-groups are `1` modulo `p`, so `a=1` modulo
+`p`.  As `n` is a power of `p`,
 
 \[
  \gcd(a,n)=1. \tag{8}
@@ -861,18 +863,10 @@ contrary to the theorem.  QED
 a p-group kernel and nontrivial action exists for `q=2,3,5`.
 
 **Proof.** The theorem leaves only a short arithmetic check.  For `q=2`,
-`F=3` and `1<a|2`, so `a=2`; but `a=1` modulo the odd prime `p` is
-impossible.
-
-For `q=3`, `F=7` and `a` is a nontrivial divisor of `6`.  The congruence
-`a=1` modulo `p` leaves `(p,a)=(2,3)` or `(5,6)`.  No power of `2` is `3`
-modulo `7`.  For the second pair, `5^r=6` modulo `7` requires `r=3` modulo
-`6`, while `5^r=1` modulo `3` requires `r` even.
-
-For `q=5`, `F=21` and `a|20`.  The possibilities from `a=1` modulo `p`
-are `(p,a)=(3,4),(2,5),(3,10),(19,20)`.  The cases with `p=3` contradict
-`p` not dividing `F`; no power of `2` is `5` modulo `7`; and
-`19^r=1` modulo `3`, not `20`.  QED
+there is no odd integer `a>1` dividing `2`.  For `q=3`, the only possible
+odd `a>1` dividing `6` is `a=3`, which forces `p=2`; but no power of `2` is
+`3` modulo `F=7`.  For `q=5`, the only possible `a` is `5`, again forcing
+`p=2`, and no power of `2` is `5` modulo the factor `7` of `F=21`.  QED
 
 There is a further normalizer constraint on every surviving arithmetic
 case.  Put
