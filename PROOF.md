@@ -87,6 +87,95 @@ Indeed, if a 2-group quotient `Q` were noncyclic, then
 `Q/Phi(Q)` would be elementary abelian of rank at least `2`, and the theorem
 would apply to the inverse image of `Phi(Q)`.
 
+There is another useful quotient obstruction obtained from the canonical
+cover of a Frobenius group by its conjugate complements.
+
+**Lemma (Frobenius quotient equation).** Suppose that `G` is psi-divisible,
+`N` is normal in `G`, and `G/N` is a Frobenius group whose kernel has order
+`k`.  Let `M/N` be the Frobenius kernel, and let `L/N` be a complement.  Set
+
+\[
+  \alpha=\frac{\psi(G)}{\psi(M)},\qquad
+  \lambda=\frac{\psi(G)}{\psi(L)},\qquad
+  \beta=\frac{\psi(G)}{\psi(N)}.
+\]
+
+Then `alpha`, `lambda`, and `beta` are odd integers at least `3`, with
+`beta>alpha,lambda`, and
+
+\[
+  \frac{k}{\lambda}=1-\frac1\alpha+\frac{k}{\beta}. \tag{3}
+\]
+
+**Proof.** A Frobenius group with kernel of order `k` has exactly `k`
+conjugate complements.  Every element outside its kernel belongs to exactly
+one of them, the identity belongs to all of them, and no nonidentity kernel
+element belongs to any of them.  Taking inverse images in `G` and summing
+element-order contributions therefore gives
+
+\[
+  k\psi(L)=\psi(G)-\psi(M)+k\psi(N).
+\]
+
+All three proper-subgroup sums divide `psi(G)`.  Section 1 makes their
+quotients odd and at least `3`; strict inclusion gives
+`beta>alpha,lambda`.  Division by `psi(G)` proves (3).  QED
+
+**Corollary.** A psi-divisible group has no quotient isomorphic to `A_4`.
+
+**Proof.** In this case `k=4`.  The right side of (3) is greater than
+`2/3`, so `4/lambda>2/3`.  Hence the odd integer `lambda>=3` is either `3`
+or `5`.
+
+If `lambda=5`, equation (3) gives
+
+\[
+  \frac4\beta=\frac1\alpha-\frac15.
+\]
+
+Positivity forces `alpha<5`, hence `alpha=3`, which gives `beta=30`,
+contrary to the oddness of `beta`.
+
+If `lambda=3`, then
+
+\[
+  \beta=\frac{12\alpha}{\alpha+3}.
+\]
+
+The inequality `beta>alpha` forces `alpha<9`.  For the only possibilities
+`alpha=3,5,7`, the displayed expression is respectively `6`, `15/2`, and
+`42/5`, never an odd integer.  QED
+
+The same equation also excludes Frobenius quotients whose kernel has order
+`8`.
+
+**Corollary.** A psi-divisible group has no Frobenius quotient with kernel
+of order `8`.
+
+**Proof.** Put `k=8` in (3).  Again its right side is greater than `2/3`,
+so the odd integer `lambda` is one of `3,5,7,9,11`.  Solving (3) for `beta`
+gives
+
+\[
+  \beta=\frac{8\alpha\lambda}
+  {8\alpha-\alpha\lambda+\lambda}. \tag{4}
+\]
+
+For `lambda=3`, the value is `4` at `alpha=3` and then lies strictly between
+`4` and `24/5`, so it is never an odd integer.
+
+For `lambda=5`, the inequality `beta>alpha` leaves
+`alpha=3,5,7,9,11`; substitution in (4) gives respectively
+`60/7,10,140/13,45/4,220/19`.
+
+For `lambda=7`, the inequality `beta>alpha` gives `alpha<49`, while
+integrality requires `alpha+7` to divide `392`.  The only possibilities are
+`alpha=7,21`, giving the even values `28,42`.
+
+For `lambda=9`, positivity leaves `alpha=3,5,7`, giving the even values
+`36,90,252`.  Finally, `lambda=11` leaves only `alpha=3`, giving `132`.
+None is an odd integer satisfying the required inequalities.  QED
+
 ## 3. Psi-divisible p-groups
 
 **Theorem.** A finite psi-divisible p-group is either trivial or cyclic of
@@ -427,5 +516,6 @@ A nonabelian psi-divisible group, if one exists, must therefore be
 nonnilpotent, cannot have a noncyclic 2-group quotient, cannot have all
 Sylow subgroups cyclic, cannot be a Frobenius group with either a p-group
 kernel or a cyclic prime-power complement, and cannot lie in the rank-one affine family of
-Section 6.  The general case with a noncyclic minimal normal p-subgroup and a
+Section 6; it also cannot have an `A_4` quotient or a Frobenius quotient
+with kernel of order `8`.  The general case with a noncyclic minimal normal p-subgroup and a
 larger complement, as well as the nonsolvable case, remains to be resolved.
