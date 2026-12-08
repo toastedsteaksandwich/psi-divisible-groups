@@ -206,6 +206,49 @@ For nontrivial `K`, however,
 
 which is impossible.  QED
 
+There is a complementary obstruction in which the kernel is arbitrary.
+
+**Theorem.** A Frobenius group with a complement of prime order is not
+psi-divisible.
+
+**Proof.** Write `G=K semidirect C_q`, where `q` is prime, and put
+
+\[
+  A=\psi(K),\qquad n=|K|.
+\]
+
+The complement acts fixed-point freely on `K-{1}`.  Its orbits there all
+have length `q`, and conjugation preserves element orders.  Consequently,
+
+\[
+  n\equiv A\equiv1\pmod q. \tag{3}
+\]
+
+The Frobenius counting formula gives
+
+\[
+  \psi(G)=A+nq(q-1). \tag{4}
+\]
+
+If `A` divided `psi(G)`, then `A` would divide `nq(q-1)`.  Let
+`d=gcd(A,n)`, `R=A/d`, and `S=n/d`.  Equation (3) shows that `q` divides
+neither `d` nor `R`, and that
+
+\[
+  R\equiv S\pmod q.
+\]
+
+Since every nonidentity element of `K` has order at least `2`, one has
+`A>n`, hence `R>S` and therefore `R>=S+q>q`.  On the other hand,
+`gcd(R,S)=1`, so the divisibility `A | nq(q-1)` implies
+
+\[
+  R\mid q(q-1).
+\]
+
+As `q` does not divide `R`, this forces `R | q-1`, contradicting `R>q`.
+QED
+
 ## 5. Normal cyclic Sylow subgroups
 
 **Theorem.** Let `G` be psi-divisible and let `P` be a normal cyclic Sylow
@@ -317,7 +360,7 @@ a contradiction.
 
 A nonabelian psi-divisible group, if one exists, must therefore be
 nonnilpotent, cannot have a noncyclic 2-group quotient, cannot have all
-Sylow subgroups cyclic, cannot be a Frobenius
-group with p-group kernel, and cannot lie in the rank-one affine family of
+Sylow subgroups cyclic, cannot be a Frobenius group with either a p-group
+kernel or a prime-order complement, and cannot lie in the rank-one affine family of
 Section 6.  The general case with a noncyclic minimal normal p-subgroup and a
 larger complement, as well as the nonsolvable case, remains to be resolved.
