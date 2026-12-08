@@ -874,6 +874,70 @@ are `(p,a)=(3,4),(2,5),(3,10),(19,20)`.  The cases with `p=3` contradict
 `p` not dividing `F`; no power of `2` is `5` modulo `7`; and
 `19^r=1` modulo `3`, not `20`.  QED
 
+There is a further normalizer constraint on every surviving arithmetic
+case.  Put
+
+\[
+ s=\frac{n-a}{F},\qquad r=n-s.
+\]
+
+Then (6) becomes `T=psi(G)=BFr`.  If `C` is not normal in `P`, put
+`K=N_P(C)` and `m=[K:C]`.  The subgroup `K` is `C_q`-invariant, `C` is
+normal in `K`, and coprime fixed-point lifting gives
+
+\[
+ C_{K/C}(C_q)=1.
+\]
+
+Consequently, `1<m<n`, `m` is a power of `p`, and `m=1` modulo `q`.  The
+coset formula for `K semidirect C_q`, together with psi-divisibility in
+`G`, gives odd integers
+
+\[
+ x=\frac{T}{\psi(K)},\qquad
+ y=\frac{T}{\psi(K\rtimes C_q)}
+\]
+
+satisfying
+
+\[
+ \frac1y-\frac1x=\frac{m(F-1)}{Fr}. \tag{10}
+\]
+
+Thus, if (10) has no positive odd solution for every proper p-power
+`m=1` modulo `q`, then `C` must be normal in `P`.
+
+The first arithmetically possible case for the theorem is also impossible.
+
+**Corollary.** There is no psi-divisible semidirect product in the
+exceptional branch
+
+\[
+ q=7,\qquad p=2,\qquad [P:C_P(C_7)]=64,
+ \qquad \frac{\psi(P)}{\psi(C_P(C_7))}=21. \tag{11}
+\]
+
+**Proof.** Here `F=43`, `s=1`, and `r=63`.  If `C=C_P(C_7)` were not
+normal in `P`, the normalizer constraint would require a power of `2`
+strictly between `1` and `64` and congruent to `1` modulo `7`.  Thus `m=8`,
+and (10) would become
+
+\[
+ \frac1y-\frac1x=\frac{16}{129}.
+\]
+
+Positivity forces the odd integer `y` to be one of `1,3,5,7`, and
+`x=129y/(129-16y)` is respectively `129/113`, `43/9`, `645/49`, or
+`903/17`, never an integer.  Therefore `N_P(C)=P`, so `C` is normal in
+`P`, and hence in `G`.
+
+Now `G/C` is a Frobenius group with 2-group kernel `P/C` of order `64`.
+Pass further to the Frattini quotient of `P/C`.  Coprime fixed-point lifting
+shows that `C_7` is still fixed-point free there.  Since the multiplicative
+order of `2` modulo `7` is `3`, its dimension over `F_2` is `3` or `6`.
+Thus `G` has a Frobenius quotient with elementary abelian kernel of order
+`8` or `64`, both excluded by Section 2.  QED
+
 ## Remaining case
 
 A nonabelian psi-divisible group, if one exists, must therefore be
