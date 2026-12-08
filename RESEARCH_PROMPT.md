@@ -46,6 +46,13 @@ analyse a genuine counterexample.  If this lemma is false, use its failure
 to attack the original problem rather than merely reporting a small-group
 record.
 
+Also use the normalizer equation (10).  It converts `N_P(C)>C` into an
+exact reciprocal Diophantine equation, while `N_P(C)/C` must have p-power
+order congruent to `1` modulo `q`.  The unrestricted claim
+`psi(P)/psi(C)>[P:C]` is false (for example `D_8 times C_2^4` and one of
+its `C_4` subgroups), so any proof must genuinely use that `C` is a
+coprime fixed-point subgroup.
+
 An acceptable response must do one of the following:
 
 - give a complete global proof, including solvable and nonsolvable groups;
