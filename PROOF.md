@@ -24,7 +24,70 @@ Consequently, if `G` is psi-divisible and `H<G`, then
 
 is an odd integer greater than `1`, hence is at least `3`.
 
-## 2. Psi-divisible p-groups
+## 2. Elementary-abelian quotients
+
+**Theorem.** Let `G` be psi-divisible and let `N` be normal in `G`, with
+
+\[
+  G/N\cong C_p^d,\qquad d\ge 2.
+\]
+
+If `p` is odd, then `p` divides `psi(N)`.  No such quotient exists when
+`p=2`.
+
+**Proof.** Let `M` run over the inverse images in `G` of the hyperplanes of
+`G/N`.  As in the p-group argument below, put
+
+\[
+  t=\frac{p^d-1}{p-1},\qquad
+  s=\frac{p^{d-1}-1}{p-1}.
+\]
+
+Every element of `N` belongs to all `t` of the subgroups `M`, while every
+element outside `N` belongs to `s` of them.  Hence
+
+\[
+  \sum_M\psi(M)=s\psi(G)+p^{d-1}\psi(N). \tag{1}
+\]
+
+Every element of `G-N`, and every element of `M-N`, has order divisible by
+`p`.  It follows that
+
+\[
+  \psi(G)\equiv\psi(M)\equiv\psi(N)\pmod p. \tag{2}
+\]
+
+Suppose first that `p` does not divide `psi(N)`.  Since `psi(M)` divides
+`psi(G)`, write `q_M=psi(G)/psi(M)`.  Equations (2) give
+
+\[
+  q_M\equiv1\pmod p.
+\]
+
+The integer `q_M` is odd and greater than `1`.  Thus `q_M>=3` if `p=2`,
+and `q_M>=2p+1` if `p` is odd.  Consequently,
+
+\[
+  \sum_M\psi(M)\le
+  \begin{cases}
+    t\psi(G)/3,&p=2,\\
+    t\psi(G)/(2p+1),&p\text{ odd}.
+  \end{cases}
+\]
+
+For `p=2`, one has `t/3-s=(2-2^(d-1))/3<=0`.  For odd `p`, one has
+`t/(2p+1)<s` (already `t=p+1<2p+1` when `d=2`, and the ratio `t/s`
+decreases toward `p` as `d` increases).  Either bound contradicts (1),
+whose final term is positive.  Therefore `p` divides `psi(N)` when `p` is
+odd.  When `p=2`, `psi(N)` is odd by Section 1, so the contradiction is
+unavoidable.  QED
+
+**Corollary.** Every 2-group quotient of a psi-divisible group is cyclic.
+Indeed, if a 2-group quotient `Q` were noncyclic, then
+`Q/Phi(Q)` would be elementary abelian of rank at least `2`, and the theorem
+would apply to the inverse image of `Phi(Q)`.
+
+## 3. Psi-divisible p-groups
 
 **Theorem.** A finite psi-divisible p-group is either trivial or cyclic of
 order `p`.
@@ -109,7 +172,7 @@ Multiplicativity of `psi` for direct products of coprime order cancels all
 other Sylow factors and shows that `P_i` is psi-divisible.  The theorem now
 applies to every `P_i`.  The converse follows from the same multiplicativity.
 
-## 3. Frobenius groups with p-group kernel
+## 4. Frobenius groups with p-group kernel
 
 **Theorem.** A Frobenius group with a nontrivial p-group kernel is not
 psi-divisible.
@@ -143,7 +206,7 @@ For nontrivial `K`, however,
 
 which is impossible.  QED
 
-## 4. Normal cyclic Sylow subgroups
+## 5. Normal cyclic Sylow subgroups
 
 **Theorem.** Let `G` be psi-divisible and let `P` be a normal cyclic Sylow
 p-subgroup.  Then `P` is central in `G`.
@@ -206,9 +269,9 @@ particular, there is no nonabelian psi-divisible group of square-free order.
 Indeed, such a group has a cyclic normal Hall subgroup, whose Sylow
 subgroups are normal.  The theorem forces every one of those Sylow subgroups
 on which the complement acts to be central, so the action is trivial.  The
-group is nilpotent, and Section 2 applies.
+group is nilpotent, and Section 3 applies.
 
-## 5. A rank-one affine family
+## 6. A rank-one affine family
 
 Let
 
@@ -226,7 +289,7 @@ For `a_j=p^(j+1)-p+1`, direct counting gives
   \psi(G)=a_{r+m}+q(q-1)p^m a_r. \tag{6}
 \]
 
-If `r=0`, this is the Frobenius case of Section 3.  Suppose `r>0`.  The
+If `r=0`, this is the Frobenius case of Section 4.  Suppose `r>0`.  The
 subgroup `C_p^r times C_q` has sum `a_r(q^2-q+1)`.  Divisibility of its sum
 into (6) implies
 
@@ -253,7 +316,8 @@ a contradiction.
 ## Remaining case
 
 A nonabelian psi-divisible group, if one exists, must therefore be
-nonnilpotent, cannot have all Sylow subgroups cyclic, cannot be a Frobenius
+nonnilpotent, cannot have a noncyclic 2-group quotient, cannot have all
+Sylow subgroups cyclic, cannot be a Frobenius
 group with p-group kernel, and cannot lie in the rank-one affine family of
-Section 5.  The general case with a noncyclic minimal normal p-subgroup and a
+Section 6.  The general case with a noncyclic minimal normal p-subgroup and a
 larger complement, as well as the nonsolvable case, remains to be resolved.
