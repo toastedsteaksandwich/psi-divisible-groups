@@ -249,6 +249,71 @@ Since every nonidentity element of `K` has order at least `2`, one has
 As `q` does not divide `R`, this forces `R | q-1`, contradicting `R>q`.
 QED
 
+The same orbit congruence, combined with a proper sub-complement, gives a
+prime-power version.
+
+**Theorem.** A Frobenius group with a cyclic prime-power complement is not
+psi-divisible.
+
+**Proof.** Write `G=K semidirect C_(q^a)`, where `q` is prime.  The case
+`a=1` is the preceding theorem, so assume `a>=2`.  Put
+
+\[
+  A=\psi(K),\quad n=|K|,\quad d=\gcd(A,n),\quad
+  R=A/d,\quad S=n/d.
+\]
+
+The fixed-point-free action of the complement on `K-{1}` gives
+
+\[
+  A\equiv n\equiv1\pmod {q^a}.
+\]
+
+In particular, `q` divides none of `d`, `R`, and `S`, while
+`R` is congruent to `S` modulo `q`.  Also `R>S` because `A>n`.
+
+Set
+
+\[
+  B_j=\psi(C_{q^j})=\frac{q^{2j+1}+1}{q+1}.
+\]
+
+The Frobenius formula gives
+
+\[
+  \psi(G)=d\bigl(R+S(B_a-1)\bigr).
+\]
+
+The subgroup `K semidirect C_(q^(a-1))` has sum
+
+\[
+  d\bigl(R+S(B_{a-1}-1)\bigr).
+\]
+
+If `G` were psi-divisible, cancelling `d` would show that
+
+\[
+  X:=R+S(B_{a-1}-1)
+  \quad\text{divides}\quad
+  R+S(B_a-1).
+\]
+
+Therefore `X` divides `S(B_a-B_(a-1))`.  Since `gcd(X,S)=gcd(R,S)=1`,
+
+\[
+  X\mid B_a-B_{a-1}=q^{2a-1}(q-1). \tag{5}
+\]
+
+But `B_(a-1)` is congruent to `1` modulo `q`, so
+`X` is congruent to `R`, and hence to the nonzero residue `S`, modulo `q`.
+Thus `q` does not divide `X`.  Equation (5) forces `X | q-1`, whereas
+
+\[
+  X\ge R\ge S+q^a>q-1,
+\]
+
+because `R-S` is a positive multiple of `q^a`.  This is impossible.  QED
+
 ## 5. Normal cyclic Sylow subgroups
 
 **Theorem.** Let `G` be psi-divisible and let `P` be a normal cyclic Sylow
@@ -361,6 +426,6 @@ a contradiction.
 A nonabelian psi-divisible group, if one exists, must therefore be
 nonnilpotent, cannot have a noncyclic 2-group quotient, cannot have all
 Sylow subgroups cyclic, cannot be a Frobenius group with either a p-group
-kernel or a prime-order complement, and cannot lie in the rank-one affine family of
+kernel or a cyclic prime-power complement, and cannot lie in the rank-one affine family of
 Section 6.  The general case with a noncyclic minimal normal p-subgroup and a
 larger complement, as well as the nonsolvable case, remains to be resolved.
