@@ -810,7 +810,8 @@ the `q-1` nonidentity complement cosets contributes `nqB`, proving (6).
 **Theorem.** If `G` is psi-divisible, then `B|A`.  Writing `A=Ba`, one has
 
 \[
- a\mid F-1,\qquad F\mid n-a,qquad a<n,qquad q\mid B. \tag{7}
+ a\mid F-1,\quad F\mid n-a,\quad a<n,\quad q\mid B,
+ \quad p\nmid F. \tag{7}
 \]
 
 **Proof.** Since `C` and `P` are subgroups, divisibility by `B` in (6) gives
@@ -828,7 +829,8 @@ subgroup `C times C_q` has sum `BF`; its divisibility into (6) gives
   F\mid a+n(F-1),
 \]
 
-so `F|a-n`.  Equality `a=n` is impossible modulo `p`.  If `a>n`, then
+so `F|a-n`.  Since `n=0` and `a=1` modulo `p`, this also shows that `p`
+does not divide `F`.  Equality `a=n` is impossible modulo `p`.  If `a>n`, then
 `a>=n+F>F-1`, contradicting `a|F-1`.  Therefore `a<n` and `F|n-a`.
 
 Finally, the fixed-point congruences for the action of `C_q` on the elements
@@ -854,6 +856,23 @@ action on `D` is fixed-point free, and `n=|D|`.  For every `d` in `D`,
 
 with strict inequality when `d` is nonidentity.  Hence `A>nB`, or `a>n`,
 contrary to the theorem.  QED
+
+**Corollary.** No psi-divisible semidirect product `P semidirect C_q` with
+a p-group kernel and nontrivial action exists for `q=2,3,5`.
+
+**Proof.** The theorem leaves only a short arithmetic check.  For `q=2`,
+`F=3` and `1<a|2`, so `a=2`; but `a=1` modulo the odd prime `p` is
+impossible.
+
+For `q=3`, `F=7` and `a` is a nontrivial divisor of `6`.  The congruence
+`a=1` modulo `p` leaves `(p,a)=(2,3)` or `(5,6)`.  No power of `2` is `3`
+modulo `7`.  For the second pair, `5^r=6` modulo `7` requires `r=3` modulo
+`6`, while `5^r=1` modulo `3` requires `r` even.
+
+For `q=5`, `F=21` and `a|20`.  The possibilities from `a=1` modulo `p`
+are `(p,a)=(3,4),(2,5),(3,10),(19,20)`.  The cases with `p=3` contradict
+`p` not dividing `F`; no power of `2` is `5` modulo `7`; and
+`19^r=1` modulo `3`, not `20`.  QED
 
 ## Remaining case
 
