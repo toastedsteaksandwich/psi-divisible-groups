@@ -285,7 +285,7 @@ Each `delta_i` is odd and `alpha<delta_i<beta`.  In the three cases (6),
 the right side of (8) is `43/825`, `29/975`, and `59/3225`.  None is a sum
 of three reciprocals of odd integers in its indicated open interval.  This
 last bounded arithmetic check is reproduced exactly, using rational
-arithmetic, by `verify_frobenius_16.py`.
+arithmetic, by `verify_frobenius_2power.py`.
 
 Finally, if `H=C_15`, it is transitive on the hyperplanes.  Their quotient
 `delta` would satisfy
@@ -308,6 +308,152 @@ For `h=1,3,7,9`, the number `32-h` is respectively `31,29,25,23`; none of
 the divisors of its square strictly between `1` and the number is `1`
 modulo `2h`.  For `h=5`, the only divisors of `27^2` below `27` are `1,3,9`,
 and again none is `1` modulo `10`.  Thus no parameters exist.  QED
+
+The first larger kernel for which equation (3) alone has solutions can also
+be excluded by combining the parametrization with the subspace covers.
+
+**Corollary.** A psi-divisible group has no Frobenius quotient whose kernel
+is elementary abelian of order `64`.
+
+**Proof.** Apply the parametrization lemma with `k=64`.  Its inequality
+leaves `h=1,3,...,19`.  For each `h>1`, inspection of the divisors of
+`(64-h)^2` below `64-h` gives no divisor congruent to `1` modulo `2h`.
+For clarity, the possible values of `64-h` are
+
+\[
+ 61,59,57,55,53,51,49,47,45;
+\]
+
+their relevant proper divisors are respectively
+
+\[
+ \varnothing,\varnothing,\{3,9,19\},\{5,11,25\},
+ \varnothing,\{3,9,17\},\{7\},\varnothing,
+ \{3,5,9,15,25,27\},
+\]
+
+and none has the required congruence.  For `h=1`, the divisors of `63^2`
+strictly between `1` and `63` are `3,7,9,21,27,49`.  The six possible
+triples are therefore
+
+\[
+\begin{array}{c|c|c}
+ \alpha&\lambda&\beta\\ \hline
+ 129&63&2709\\
+ 385&63&3465\\
+ 513&63&3591\\
+ 1281&63&3843\\
+ 1665&63&3885\\
+ 3073&63&3951
+\end{array} \tag{9}
+\]
+
+Write `V` for the elementary abelian kernel of the quotient and `H` for
+its complement.  The fixed-point-free action of `H` on the 63 nonzero
+vectors is semiregular, so
+
+\[
+ |H|\in\{3,7,9,21,63\}. \tag{10}
+\]
+
+If `|H|=3`, view `V` as a three-dimensional space over `F_4`.  Its 21
+`F_4`-lines are invariant two-dimensional `F_2`-subspaces and partition
+`V-{0}`.  Define `eta_i` and `gamma_i` from their kernel preimages and the
+associated `C_2^2 semidirect C_3` preimages as in the order-16 argument.
+The cover equations are
+
+\[
+ \sum_{i=1}^{21}\frac1{\eta_i}=\frac1\alpha+\frac{20}\beta,
+ \quad
+ \sum_{i=1}^{21}\frac1{\gamma_i}=1+\frac{20}\lambda,
+ \quad
+ \frac1{\gamma_i}-\frac1{\eta_i}
+ =\frac4\lambda-\frac4\beta. \tag{11}
+\]
+
+Here `alpha<eta_i<beta` and `3<=gamma_i<min(eta_i,lambda)`.  For the six
+rows of (9), the last equation has no admissible pair except
+`(gamma_i,eta_i)=(15,215)` in the first row.  That pair cannot work either,
+since `21/15` is not `1+20/63=83/63`.
+
+If `|H|=7`, Maschke's theorem applies, and every nontrivial irreducible
+`F_2 C_7`-module has dimension three.  Thus `V` has an invariant
+three-dimensional subspace `W`.  Let `A/N=W`, and let `Q/N` be
+`W semidirect C_7`.  The eight-complement cover inside `Q` gives
+
+\[
+ \frac1\gamma-\frac1\eta=\frac8\lambda-\frac8\beta,
+ \qquad
+ \alpha<\eta<\beta,quad 3\le\gamma<\min(\eta,\lambda).
+\]
+
+None of the six rows in (9) has an admissible pair `(gamma,eta)`.
+
+Suppose `|H|=9`.  The complement must be cyclic: an abelian group acting
+fixed-point freely in coprime characteristic is cyclic.  Its action on `V`
+is the irreducible six-dimensional representation.  Restrict to its
+subgroup `C_3`.  The 21 invariant `F_4`-lines now form seven orbits of
+length three under `C_9`.  Let `S/N=V semidirect C_3`, let `J/N=C_3`, and
+put
+
+\[
+ \rho=\frac{\psi(G)}{\psi(S)},\qquad
+ \mu=\frac{\psi(G)}{\psi(J)}.
+\]
+
+For orbit representatives, the necessary equations become
+
+\[
+ 3\sum_{j=1}^7\frac1{\eta_j}=\frac1\alpha+\frac{20}\beta,
+ \quad
+ 3\sum_{j=1}^7\frac1{\gamma_j}=\frac1\rho+\frac{20}\mu,
+ \quad
+ \frac1{\gamma_j}-\frac1{\eta_j}
+ =\frac4\mu-\frac4\beta, \tag{12}
+\]
+
+where all variables are odd integers and
+
+\[
+ 63<\mu<\beta,\quad 3\le\rho<\alpha,\quad
+ \rho<\gamma_j<\min(\eta_j,\mu),\quad
+ \alpha<\eta_j<\beta.
+\]
+
+There is no solution to (12) for any row of (9).  This is a bounded exact
+calculation: for each odd `mu` in its displayed interval, the last equation
+determines `eta_j` from `gamma_j`; one then checks the multisets of seven
+admissible pairs against the first two equations.
+
+It remains to use the one-dimensional subspaces of `V`, which are just its
+63 nonzero vectors.  If `|H|=21`, they form three orbits.  With `epsilon_j`
+the three inverse-image quotients, their cover equation is
+
+\[
+ \frac1{\epsilon_1}+\frac1{\epsilon_2}+\frac1{\epsilon_3}
+ =\frac1{21}\left(\frac1\alpha+\frac{62}\beta\right),
+ \qquad \alpha<\epsilon_j<\beta. \tag{13}
+\]
+
+No row of (9) has a triple of odd integers satisfying (13).  If `|H|=63`,
+the action on the one-dimensional subspaces is transitive, so their common
+quotient would be
+
+\[
+ \epsilon=\frac{63}{1/\alpha+62/\beta}.
+\]
+
+For the six rows of (9), this is respectively
+
+\[
+ \frac{170667}{83},\frac{218295}{71},\frac{75411}{23},
+ \frac{242109}{65},\frac{734265}{193},\frac{1742391}{443},
+\]
+
+never an integer.  The pair checks in (11), the bounded system (12), and
+the triple checks in (13) are reproduced with integer and rational
+arithmetic by `verify_frobenius_2power.py`.  Thus every complement order in
+(10) is impossible.  QED
 
 ## 3. Psi-divisible p-groups
 
@@ -672,6 +818,6 @@ Sylow subgroups cyclic, cannot be a Frobenius group with either a p-group
 kernel or a cyclic prime-power complement, and cannot be a nontrivial
 semidirect product of an abelian p-group by a prime-order complement; it
 also cannot have an `A_4` quotient or a Frobenius quotient
-with kernel of order `8`, `16`, or `32`.  The general case with a noncyclic
+with kernel of order `8`, `16`, `32`, or `64`.  The general case with a noncyclic
 minimal normal p-subgroup and a larger complement, as well as the
 nonsolvable case, remains to be resolved.
