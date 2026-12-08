@@ -1,0 +1,52 @@
+# Search for non-abelian psi-divisible groups
+
+For a finite group `G`, let `psi(G)` be the sum of the orders of its
+elements. The open problem asks whether a non-abelian finite group can satisfy
+`psi(H) | psi(G)` for every subgroup `H <= G`.
+
+## Result
+
+`search.g` exhaustively checks the GAP Small Groups catalogue through order
+255. It finds no non-abelian psi-divisible group among the 6,518 groups in
+that range. This is a finite computational exclusion, not a proof that no
+such group exists.
+
+The search first applies two necessary filters:
+
+1. For every element order `n` occurring in `G`, `psi(C_n)` must divide
+   `psi(G)` because the element generates a cyclic subgroup of order `n`.
+2. For every noncommuting pair `x, y`, `psi(<x,y>)` must divide `psi(G)`.
+
+Any group surviving both filters is checked against representatives of every
+conjugacy class of subgroups. This last step is exhaustive because conjugate
+subgroups have the same sum of element orders.
+
+The script also asserts that the known positive example `C_6` passes, that
+`S_3` fails, and that the pair-generated-subgroup filter detects a witness in
+`S_3 x C_2`.
+
+## Reproduce
+
+Install GAP with the Small Groups library, then run:
+
+```sh
+gap -q -A search.g
+```
+
+For a smaller smoke test, pre-bind `MAX_ORDER`:
+
+```sh
+gap -q -A -c 'MAX_ORDER:=32;' search.g
+```
+
+The recorded GAP 4.16.1 output is in `RESULTS.txt`. GitHub Actions reruns the
+full order-255 search and checks the result counts.
+
+## Sources
+
+- J. Harrington, L. Jones, and A. Lamarche, [Characterizing Finite Groups
+  Using the Sum of the Orders of the Elements](https://doi.org/10.1155/2014/835125).
+- M.-S. Lazorec, [On a Divisibility Property Involving the Sum of Element
+  Orders](https://arxiv.org/abs/2003.01678).
+- M.-S. Lazorec, [A Graph Related to the Sum of Element Orders of a Finite
+  Group](https://arxiv.org/abs/2203.00071).

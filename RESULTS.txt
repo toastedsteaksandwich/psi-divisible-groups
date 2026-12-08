@@ -1,0 +1,6 @@
+gap=4.16.1
+max_order=255
+nonabelian_groups_tested=6518
+cyclic_subgroup_filter_survivors=115
+noncommuting_pair_filter_survivors=1
+psi_divisible_hits=0

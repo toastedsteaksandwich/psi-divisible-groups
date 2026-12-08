@@ -1,0 +1,17 @@
+name: check
+
+on: [push, pull_request]
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gap gap-smallgrp
+      - run: gap -q -A search.g | tee actual.txt
+      - run: |
+          grep -qx 'max_order=255' actual.txt
+          grep -qx 'nonabelian_groups_tested=6518' actual.txt
+          grep -qx 'cyclic_subgroup_filter_survivors=115' actual.txt
+          grep -qx 'noncommuting_pair_filter_survivors=1' actual.txt
+          grep -qx 'psi_divisible_hits=0' actual.txt
