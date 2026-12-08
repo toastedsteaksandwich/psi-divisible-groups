@@ -121,6 +121,49 @@ All three proper-subgroup sums divide `psi(G)`.  Section 1 makes their
 quotients odd and at least `3`; strict inclusion gives
 `beta>alpha,lambda`.  Division by `psi(G)` proves (3).  QED
 
+For kernels of 2-power order, equation (3) has a useful integral
+parametrization.
+
+**Lemma.** If `k=2^d` with `d>=2`, every solution of (3) satisfying the
+conditions in the Frobenius quotient lemma has
+
+\[
+ \alpha=1+ka,\quad \lambda=k-h,\quad
+ \beta=\frac{(1+ka)(k-h)}{1+ah},
+\]
+
+where `a` is a positive even integer, `h` is a positive odd integer, and
+
+\[
+ 1+ah\mid(k-h)^2,\qquad (a+1)h<k-1. \tag{4}
+\]
+
+**Proof.** Clearing denominators in (3) gives
+
+\[
+ \lambda\beta(\alpha-1)=k\alpha(\beta-\lambda).
+\]
+
+Since `lambda beta` is odd, `k` divides `alpha-1`; write
+`alpha=1+ka`.  Cancelling `k` and solving for `beta` gives
+
+\[
+ \beta=\frac{\alpha\lambda}{\alpha-a\lambda}.
+\]
+
+Positivity and `beta>alpha` put `lambda` strictly between
+`alpha/(a+1)` and `alpha/a=k+1/a`.  As `lambda` is odd and `k` is even,
+this implies `lambda<k`; put `h=k-lambda`.  The denominator is then
+`1+ah`.  It must be odd because it divides the odd numerator, so `a` is
+even.  Finally,
+
+\[
+ \beta=(k-h)+\frac{a(k-h)^2}{1+ah}.
+\]
+
+The denominator is coprime to `a`, proving the divisibility in (4), while
+`beta>alpha` is equivalent to the inequality there.  QED
+
 **Corollary.** A psi-divisible group has no quotient isomorphic to `A_4`.
 
 **Proof.** In this case `k=4`.  The right side of (3) is greater than
@@ -158,14 +201,14 @@ gives
 
 \[
   \beta=\frac{8\alpha\lambda}
-  {8\alpha-\alpha\lambda+\lambda}. \tag{4}
+  {8\alpha-\alpha\lambda+\lambda}. \tag{5}
 \]
 
 For `lambda=3`, the value is `4` at `alpha=3` and then lies strictly between
 `4` and `24/5`, so it is never an odd integer.
 
 For `lambda=5`, the inequality `beta>alpha` leaves
-`alpha=3,5,7,9,11`; substitution in (4) gives respectively
+`alpha=3,5,7,9,11`; substitution in (5) gives respectively
 `60/7,10,140/13,45/4,220/19`.
 
 For `lambda=7`, the inequality `beta>alpha` gives `alpha<49`, while
@@ -182,37 +225,15 @@ used.
 **Corollary.** A psi-divisible group has no Frobenius quotient whose kernel
 is elementary abelian of order `16`.
 
-**Proof.** First put `k=16` in (3).  Multiplication by
-`alpha lambda beta` shows that
-
-\[
-  \lambda\beta(\alpha-1)=16\alpha(\beta-\lambda).
-\]
-
-All three quotients are odd, so `16` divides `alpha-1`; write
-`alpha=1+16a`.  Solving for `beta`, and putting `h=16-lambda`, gives
-
-\[
-  \beta=\frac{(1+16a)(16-h)}{1+ah}
-       =(16-h)+\frac{a(16-h)^2}{1+ah}. \tag{5}
-\]
-
-The inequalities `beta>alpha` and positivity of the denominator imply
-`lambda<16`, so `h` is a positive odd integer.  Since the numerator of the
-first expression in (5) is odd, integrality and oddness of `beta` force `a`
-to be even.  Also `gcd(a,1+ah)=1`, so (5) implies
-
-\[
-  1+ah\mid(16-h)^2,\qquad (a+1)h<15. \tag{6}
-\]
-
-Thus `h=1` or `3`.  If `h=3`, then `a=2`, but `7` does not divide `13^2`.
+**Proof.** Apply the parametrization lemma with `k=16`.  Its inequality
+leaves only `h=1` or `3`.  If `h=3`, then `a=2`, but `7` does not divide
+`13^2`.
 If `h=1`, then `a+1` is a proper divisor of `15^2`; with `a` positive and
 even, this leaves `a=2,4,8`.  Hence the only possibilities are
 
 \[
   (\alpha,\lambda,\beta)
-  =(33,15,165),(65,15,195),(129,15,215). \tag{7}
+  =(33,15,165),(65,15,195),(129,15,215). \tag{6}
 \]
 
 Let `V` be the elementary abelian kernel and `H` the complement of the
@@ -241,15 +262,15 @@ quotient give, respectively,
  \sum_i\frac1{\gamma_i}=1+\frac4\lambda,
  \quad
  \frac1{\gamma_i}-\frac1{\eta_i}
-       =\frac4\lambda-\frac4\beta. \tag{8}
+       =\frac4\lambda-\frac4\beta. \tag{7}
 \]
 
 Here `3<=gamma_i<lambda`, and all the displayed quotients are odd integers.
-For the three cases in (7), the last right side in (8) is, respectively,
+For the three cases in (6), the last right side in (7) is, respectively,
 `8/33`, `16/65`, and `32/129`.  Positivity forces `gamma_i=3`.  The resulting
 value of `eta_i` is `11`, `195/17`, and `129/11`, respectively.  The last
 two are not integers; in the first case all five `gamma_i` equal `3`, which
-contradicts the middle equation in (8), since `5/3` is not `19/15`.
+contradicts the middle equation in (7), since `5/3` is not `19/15`.
 
 Suppose next that `H=C_5`.  Its action on the 15 hyperplanes of `V` has
 three orbits of length five.  If `delta_1,delta_2,delta_3` are the values of
@@ -257,11 +278,11 @@ three orbits of length five.  If `delta_1,delta_2,delta_3` are the values of
 
 \[
   \frac1{\delta_1}+\frac1{\delta_2}+\frac1{\delta_3}
-  =\frac15\left(\frac7\alpha+\frac8\beta\right). \tag{9}
+  =\frac15\left(\frac7\alpha+\frac8\beta\right). \tag{8}
 \]
 
-Each `delta_i` is odd and `alpha<delta_i<beta`.  In the three cases (7),
-the right side of (9) is `43/825`, `29/975`, and `59/3225`.  None is a sum
+Each `delta_i` is odd and `alpha<delta_i<beta`.  In the three cases (6),
+the right side of (8) is `43/825`, `29/975`, and `59/3225`.  None is a sum
 of three reciprocals of odd integers in its indicated open interval.  This
 last bounded arithmetic check is reproduced exactly, using rational
 arithmetic, by `verify_frobenius_16.py`.
@@ -275,6 +296,18 @@ Finally, if `H=C_15`, it is transitive on the hyperplanes.  Their quotient
 
 The three possible values of `delta` are `2475/43`, `2925/29`, and
 `9675/59`, none an integer.  All possible complements are excluded.  QED
+
+**Corollary.** A psi-divisible group has no Frobenius quotient with kernel
+of order `32`.
+
+**Proof.** Apply the parametrization lemma with `k=32`.  Since `a>=2`, its
+inequality leaves only `h=1,3,5,7,9`.  Put `D=1+ah`; then `1<D<32-h`,
+`D` divides `(32-h)^2`, and `D` is congruent to `1` modulo `2h`.
+
+For `h=1,3,7,9`, the number `32-h` is respectively `31,29,25,23`; none of
+the divisors of its square strictly between `1` and the number is `1`
+modulo `2h`.  For `h=5`, the only divisors of `27^2` below `27` are `1,3,9`,
+and again none is `1` modulo `10`.  Thus no parameters exist.  QED
 
 ## 3. Psi-divisible p-groups
 
@@ -617,5 +650,5 @@ nonnilpotent, cannot have a noncyclic 2-group quotient, cannot have all
 Sylow subgroups cyclic, cannot be a Frobenius group with either a p-group
 kernel or a cyclic prime-power complement, and cannot lie in the rank-one affine family of
 Section 6; it also cannot have an `A_4` quotient or a Frobenius quotient
-with kernel of order `8` or elementary abelian of order `16`.  The general case with a noncyclic minimal normal p-subgroup and a
+with kernel of order `8`, `16`, or `32`.  The general case with a noncyclic minimal normal p-subgroup and a
 larger complement, as well as the nonsolvable case, remains to be resolved.
