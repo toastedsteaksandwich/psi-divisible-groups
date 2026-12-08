@@ -932,6 +932,150 @@ order of `2` modulo `7` is `3`, its dimension over `F_2` is `3` or `6`.
 Thus `G` has a Frobenius quotient with elementary abelian kernel of order
 `8` or `64`, both excluded by Section 2.  QED
 
+The normal fixed-point case can in fact be eliminated for every prime
+complement.  We first record the elementary estimate that makes this
+possible.
+
+**Lemma (central-coset estimate).** Let `R` be a finite p-group, and let `z`
+be a p-element centralizing `R` in some overgroup.  Then
+
+\[
+ \sum_{r\in R}o(rz)\ge
+ \begin{cases}
+   \psi(R)/2,&p\text{ odd},\\
+   \psi(R)/4,&p=2.
+ \end{cases} \tag{12}
+\]
+
+**Proof.** Partition `R` into the orbits of inversion.  For a two-element
+orbit `{r,r^(-1)}`, put `u=rz` and `v=r^(-1)z`.  Since `r` and `z` commute,
+`uv^(-1)=r^2`.  All relevant orders are powers of `p`, so
+
+\[
+ \max\{o(u),o(v)\}\ge o(r^2).
+\]
+
+For odd `p`, the right side is `o(r)`, which is half the contribution
+`2o(r)` of the inversion orbit to `psi(R)`.  For `p=2` it is `o(r)/2`,
+which is one quarter of that contribution.  The singleton inversion orbits
+are the identity when `p` is odd, and elements of order at most `2` when
+`p=2`; their translated elements have order at least `1`, so they satisfy
+the same respective bounds.  Summing proves (12).  QED
+
+**Theorem.** In the setting of Section 6, if `C=C_P(C_q)` is normal in `P`,
+then `P semidirect C_q` is not psi-divisible.
+
+**Proof.** Retain `A`, `B`, `n`, `F`, and `a=A/B` from Section 6.  Write
+
+\[
+ n=a+sF,\qquad s\ge1. \tag{13}
+\]
+
+Because `C` is normal, coprime fixed-point lifting says that `C_q` acts
+fixed-point freely on `P/C`.  Coprime commutator decomposition gives
+
+\[
+ P=C[P,C_q].
+\]
+
+Moreover, `[P,C_q]` centralizes `C`.  Indeed, conjugation by `x` and by
+`x^sigma` induce the same automorphism of `C`: the automorphism `sigma`
+fixes `C` pointwise, and normality ensures that `c^x` still lies in `C`.
+Thus their quotient centralizes `C`.
+
+Represent the `n` cosets of `C` by elements of `[P,C_q]` and apply (12) to
+each coset.  It follows that
+
+\[
+ a=\frac{\psi(P)}{\psi(C)}\ge
+ \begin{cases}
+   n/2,&p\text{ odd},\\
+   n/4,&p=2.
+ \end{cases} \tag{14}
+\]
+
+If `p` is odd, (7) gives `a|F-1`, while (13) gives
+`n>=a+F>2a`, contradicting (14).
+
+Now let `p=2`.  The odd integer `a` divides `F-1=q(q-1)`, so
+`a<=(F-1)/2`.  If `n>4a`, (14) is already a contradiction.  Otherwise,
+(13) yields
+
+\[
+ sF\le3a\le\frac{3(F-1)}2<2F,
+\]
+
+so `s=1`.  Also `F<=3a`, hence the integer `(F-1)/a` is smaller than `3`.
+It is even, because `F-1` is even and `a` is odd, and therefore it equals
+`2`.  Consequently
+
+\[
+ a=\frac{F-1}{2},\qquad
+ 2^d=n=\frac{3F-1}{2}.
+\]
+
+With `x=2q-1`, the last equation is
+
+\[
+ 3x^2+5=2^{d+3}. \tag{15}
+\]
+
+The positive solutions of `3x^2+5=2^N` are
+
+\[
+ (x,N)=(1,3),(3,5),(13,9).
+\]
+
+This is the exceptional generalized Ramanujan--Nagell equation determined
+by Bender and Herzberg; direct substitution supplies all three solutions,
+and their theorem says there are no others.  For an odd prime `q`, (15)
+therefore leaves only `q=7`, `d=6`, and `a=21`.  That is precisely (11),
+which has already been excluded.  QED
+
+The tempting stronger fixed-point inequality is false, even with a normal
+fixed subgroup and the divisibility `psi(C)|psi(P)`.
+
+**Counterexample.** There is a 2-group `P` with a coprime automorphism
+`sigma` of order `3` such that, for `C=C_P(sigma)`,
+
+\[
+ \psi(C)\mid\psi(P)
+ \quad\hbox{but}\quad
+ \frac{\psi(P)}{\psi(C)}<[P:C]. \tag{16}
+\]
+
+Take the central product of ten copies of `Q_8`, identifying their common
+centres.  This is the extraspecial plus-type group `P` of order `2^21`.
+Let `sigma` act trivially on the first factor and, on each of the other nine
+factors, cycle the three pairs of elements of order `4`.  On the quotient by
+the centre this is the direct sum of nine fixed-point-free two-dimensional
+modules.  Hence `C_P(sigma)` is exactly the first `Q_8` factor.
+
+For an extraspecial 2-group of order `2^(1+2m)` and type
+`epsilon in {+1,-1}`, counting the singular vectors of its quadratic form
+gives
+
+\[
+ \psi(E_\epsilon(m))
+   =3\cdot2^{2m+1}-\epsilon2^{m+1}-1. \tag{17}
+\]
+
+Indeed, the quadratic space has
+`2^(2m-1)+epsilon 2^(m-1)` singular vectors.  Each vector has two lifts;
+the singular lifts have order at most `2`, and the other lifts have order
+`4`, which gives (17) directly.
+
+Here `P=E_+(10)` and `C=Q_8=E_-(1)`.  Therefore
+
+\[
+ \psi(P)=6,289,407=27\cdot232,941,
+ \qquad \psi(C)=27,
+\]
+
+whereas `[P:C]=2^18=262,144`.  This proves (16).  Notice that this does not
+produce a psi-divisible semidirect product: for the order-three complement,
+condition (7) would require `232,941` to divide `6`.
+
 ## Remaining case
 
 A nonabelian psi-divisible group, if one exists, must therefore be
@@ -942,5 +1086,9 @@ semidirect product of an abelian p-group by a prime-order complement; it
 also cannot have an `A_4` quotient or a Frobenius quotient
 with kernel of order `8`, `16`, `32`, `64`, or `128`.  The general case
 with a noncyclic minimal normal p-subgroup and a larger complement, the
-exceptional nonabelian-kernel branch in (7), and the nonsolvable case remain
-to be resolved.
+exceptional nonnormal-fixed-subgroup branch in (7), and the nonsolvable case
+remain to be resolved.  The theorem above removes the entire normal
+fixed-subgroup branch for prime complements; the counterexample (16) shows
+why divisibility and fixed-point structure alone cannot remove the remaining
+branch without also using the arithmetic in (7) and the normalizer equation
+(10).

@@ -38,20 +38,27 @@ a psi-divisible semidirect product would require
   \qquad q\mid\psi(C),
 \]
 
-together with the arithmetic conditions in equation (7).  Determine,
-without enumerating p-groups, whether the middle inequality is possible
-under the first condition when `C` is the fixed-point subgroup of a
-coprime prime-order automorphism.  Prove it is impossible, or construct and
-analyse a genuine counterexample.  If this lemma is false, use its failure
-to attack the original problem rather than merely reporting a small-group
-record.
+together with the arithmetic conditions in equation (7).  The middle
+inequality is genuinely possible: Section 6 constructs an extraspecial
+2-group of order `2^21` with an order-three automorphism whose fixed subgroup
+is `Q_8`, for which
 
-Also use the normalizer equation (10).  It converts `N_P(C)>C` into an
-exact reciprocal Diophantine equation, while `N_P(C)/C` must have p-power
-order congruent to `1` modulo `q`.  The unrestricted claim
-`psi(P)/psi(C)>[P:C]` is false (for example `D_8 times C_2^4` and one of
-its `C_4` subgroups), so any proof must genuinely use that `C` is a
-coprime fixed-point subgroup.
+\[
+ \psi(P)/\psi(Q_8)=232941<2^{18}=[P:Q_8].
+\]
+
+This is a symbolic construction, not a small-group record.  It does not
+satisfy the additional arithmetic in (7).  Section 6 also proves that the
+semidirect product is impossible whenever `C` is normal in `P`, for every
+prime complement.  Thus the live prime-complement case has `C` nonnormal and
+must use the full arithmetic in (7).
+
+Use the normalizer equation (10).  In the remaining case
+`C<N_P(C)<P`; the first inclusion gives a central product decomposition
+inside `N_P(C)` and the central-coset estimates (12), while (10) gives an
+exact reciprocal Diophantine equation.  Here `N_P(C)/C` has p-power order
+congruent to `1` modulo `q`.  Combine these facts rather than reviving the
+now-disproved fixed-point ratio conjecture.
 
 An acceptable response must do one of the following:
 

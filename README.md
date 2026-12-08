@@ -47,7 +47,10 @@ full order-255 search and checks the result counts.
 [`PROOF.md`](PROOF.md) contains arguments independent of the finite search.
 They classify nilpotent psi-divisible groups, rule out nonabelian groups with
 all Sylow subgroups cyclic (including every nonabelian group of square-free
-order), and eliminate several semidirect-product and quotient families.  The
+order), and eliminate several semidirect-product and quotient families.  In
+particular, a p-group-by-prime semidirect product is excluded whenever the
+fixed-point subgroup is normal; an explicit extraspecial construction also
+shows why the stronger fixed-point ratio conjecture is false.  The
 small exact arithmetic certificate used for the elementary-abelian
 2-power quotient arguments is `verify_frobenius_2power.py`.  The general
 nonabelian problem is not claimed to be solved.  `RESEARCH_PROMPT.md`
@@ -62,3 +65,6 @@ silently assuming that the property is inherited by subgroups or quotients.
   Orders](https://arxiv.org/abs/2003.01678).
 - M.-S. Lazorec, [A Graph Related to the Sum of Element Orders of a Finite
   Group](https://arxiv.org/abs/2203.00071).
+- E. A. Bender and N. P. Herzberg, *Some Diophantine Equations Related to
+  the Quadratic Form ax^2+by^2*, cited with the exceptional equation
+  `3x^2+5=2^k` in [Yamada's survey and extension](https://doi.org/10.1017/S0017089518000344).
