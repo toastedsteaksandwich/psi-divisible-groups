@@ -58,7 +58,9 @@ Use the normalizer equation (10).  In the remaining case
 inside `N_P(C)` and the central-coset estimates (12), while (10) gives an
 exact reciprocal Diophantine equation.  Here `N_P(C)/C` has p-power order
 congruent to `1` modulo `q`.  Combine these facts rather than reviving the
-now-disproved fixed-point ratio conjecture.
+now-disproved fixed-point ratio conjecture.  In particular, use the
+necessary bounds (10d) before any divisor search; they make the first
+normalizer index bounded in terms of `q`, independently of `|P|`.
 
 An acceptable response must do one of the following:
 

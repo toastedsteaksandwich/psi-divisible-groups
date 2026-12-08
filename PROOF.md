@@ -901,6 +901,46 @@ satisfying
 Thus, if (10) has no positive odd solution for every proper p-power
 `m=1` modulo `q`, then `C` must be normal in `P`.
 
+There are useful size constraints which should be imposed before solving
+(10).  Put
+
+\[
+ v=\frac{F-1}{a},\qquad u=1+sv,qquad W=Fu=vn+1.
+\]
+
+Then `r=au`, `T=B a W`, and (10) becomes
+
+\[
+ \frac1y-\frac1x=\frac{mv}{W}. \tag{10a}
+\]
+
+Let `D=W-mvy`.  The equation gives
+
+\[
+ D\mid W^2,qquad D\equiv W\equiv1\pmod {mv},qquad
+ x=\frac{Wy}{D}. \tag{10b}
+\]
+
+If `K=N_P(C)<P`, set `b=psi(K)/B`.  Strict inclusion gives `1<b<a`,
+while (10b) gives
+
+\[
+ b=\frac{aD}{y}=\frac{m(F-1)D}{W-D}. \tag{10c}
+\]
+
+The central-coset estimate (12), applied inside `K` (where `C` is normal),
+also gives `b>=m/delta`, with `delta=2` for odd `p` and `delta=4` for
+`p=2`.  Consequently every nonnormal case necessarily satisfies
+
+\[
+ m<\delta a,qquad n>vm^2+2m. \tag{10d}
+\]
+
+Indeed, the first inequality follows from `m/delta<=b<a`.  For the second,
+`b<a` is equivalent to `(mv+1)D<W`.  The residue in (10b) makes either
+`D=1` or `D>=mv+1`; the first option gives `b=am/n<1`.  Hence
+`(mv+1)^2<W=vn+1`, which is exactly the second inequality in (10d).
+
 The first arithmetically possible case for the theorem is also impossible.
 
 **Corollary.** There is no psi-divisible semidirect product in the
