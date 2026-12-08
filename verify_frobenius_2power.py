@@ -45,11 +45,33 @@ def local_pairs(alpha, beta, complement, kernel):
     return pairs
 
 
+def quotient_parameters(kernel):
+    """The (alpha,lambda,beta) allowed by the 2-power parametrization."""
+    solutions = []
+    for h in range(1, (kernel - 1) // 3 + 1, 2):
+        complement = kernel - h
+        for divisor in range(3, complement, 2):
+            if complement * complement % divisor or divisor % (2 * h) != 1:
+                continue
+            a = (divisor - 1) // h
+            if (a + 1) * h >= kernel - 1:
+                continue
+            alpha = 1 + kernel * a
+            beta = complement + a * complement * complement // divisor
+            solutions.append((alpha, complement, beta))
+    return solutions
+
+
 k16 = ((33, 165, Fraction(43, 825)),
        (65, 195, Fraction(29, 975)),
        (129, 215, Fraction(59, 3225)))
 k64 = ((129, 2709), (385, 3465), (513, 3591),
        (1281, 3843), (1665, 3885), (3073, 3951))
+
+assert quotient_parameters(16) == [(33, 15, 165), (65, 15, 195), (129, 15, 215)]
+assert quotient_parameters(32) == []
+assert quotient_parameters(64) == [(a, 63, b) for a, b in k64]
+assert quotient_parameters(128) == [(1025, 125, 5125), (1025, 123, 3075)]
 
 # A sanity check followed by the three C5 orbit equations for the k=16 case.
 assert unit_fraction_triples(Fraction(1, 3), 1, 10) == [(9, 9, 9)]
@@ -85,4 +107,4 @@ for alpha, beta in k64:
     assert not unit_fraction_triples(line_sum / 21, alpha, beta)
     assert (Fraction(63, 1) / line_sum).denominator != 1
 
-print("verified: the bounded k=16 and k=64 orbit equations have no solutions")
+print("verified: the bounded 2-power quotient equations through k=128")

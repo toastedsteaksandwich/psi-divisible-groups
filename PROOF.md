@@ -455,6 +455,34 @@ the triple checks in (13) are reproduced with integer and rational
 arithmetic by `verify_frobenius_2power.py`.  Thus every complement order in
 (10) is impossible.  QED
 
+**Corollary.** A psi-divisible group has no Frobenius quotient whose kernel
+is elementary abelian of order `128`.
+
+**Proof.** The parametrization lemma leaves only
+
+\[
+ (\alpha,\lambda,\beta)=(1025,125,5125)
+ \quad\hbox{or}\quad (1025,123,3075). \tag{14}
+\]
+
+This follows by taking the odd `h` with `3h<127` and checking the divisors
+`D=1+ah` of `(128-h)^2` with `1<D<128-h` and `D=1` modulo `2h`; the only
+pairs `(h,D)` are `(3,25)` and `(5,41)`.  The same divisor check is included
+in `verify_frobenius_2power.py`.
+
+The complement acts semiregularly on the 127 nonzero vectors of the kernel.
+Its nontrivial order therefore divides the prime `127`, so it has order
+`127` and is transitive on those vectors.  If `epsilon` is the common
+quotient belonging to the inverse images of the one-dimensional subspaces,
+their cover gives
+
+\[
+ \frac{127}{\epsilon}=\frac1\alpha+\frac{126}\beta.
+\]
+
+For the two rows in (14), this would make `epsilon` equal to
+`650875/131` and `130175/43`, respectively.  Neither is an integer.  QED
+
 ## 3. Psi-divisible p-groups
 
 **Theorem.** A finite psi-divisible p-group is either trivial or cyclic of
@@ -818,6 +846,6 @@ Sylow subgroups cyclic, cannot be a Frobenius group with either a p-group
 kernel or a cyclic prime-power complement, and cannot be a nontrivial
 semidirect product of an abelian p-group by a prime-order complement; it
 also cannot have an `A_4` quotient or a Frobenius quotient
-with kernel of order `8`, `16`, `32`, or `64`.  The general case with a noncyclic
-minimal normal p-subgroup and a larger complement, as well as the
-nonsolvable case, remains to be resolved.
+with kernel of order `8`, `16`, `32`, `64`, or `128`.  The general case
+with a noncyclic minimal normal p-subgroup and a larger complement, as well
+as the nonsolvable case, remains to be resolved.
