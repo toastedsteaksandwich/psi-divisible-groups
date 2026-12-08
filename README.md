@@ -50,7 +50,9 @@ all Sylow subgroups cyclic (including every nonabelian group of square-free
 order), and eliminate several semidirect-product and quotient families.  The
 small exact arithmetic certificate used for the elementary-abelian
 2-power quotient arguments is `verify_frobenius_2power.py`.  The general
-nonabelian problem is not claimed to be solved.
+nonabelian problem is not claimed to be solved.  `RESEARCH_PROMPT.md`
+contains a proof-focused prompt for continuing the global argument without
+silently assuming that the property is inherited by subgroups or quotients.
 
 ## Sources
 
