@@ -775,68 +775,85 @@ subgroups are normal.  The theorem forces every one of those Sylow subgroups
 on which the complement acts to be central, so the action is trivial.  The
 group is nilpotent, and Section 3 applies.
 
-## 6. Abelian p-groups with a prime complement
+## 6. p-groups with a prime complement
 
-**Theorem.** Let `P` be a finite abelian p-group and let `q` be a prime
-different from `p`.  A semidirect product with nontrivial action
+Let `P` be a finite p-group, let `q` be a prime different from `p`, and
+consider a semidirect product with nontrivial action
 
 \[
   G=P\rtimes C_q
 \]
 
-is not psi-divisible.
+The action is assumed to be nontrivial.
 
-**Proof.** Write the coprime-action decomposition
-
-\[
-  P=C_P(C_q)\times[P,C_q]=C\times D,
-\]
-
-and put
+Put `C=C_P(C_q)` and
 
 \[
- A=\psi(P),\quad B=\psi(C),\quad n=|D|,
+ A=\psi(P),\quad B=\psi(C),\quad n=[P:C],
  \quad F=\psi(C_q)=q^2-q+1.
 \]
 
-The action on `D` is fixed-point free.  In every nonidentity complement
-coset, each element is conjugate by an element of `D` to a unique element
-`ch`, with `c` in `C` and `h` a fixed nonidentity element of `C_q`.
-Consequently,
+There is an exact formula that does not require `P` to be abelian:
 
 \[
   \psi(G)=A+nq(q-1)B=A+n(F-1)B. \tag{6}
 \]
 
-Both `C` and `P` are subgroups.  If `G` were psi-divisible, divisibility by
-`B` in (6) would give `B|A`; write `A=Ba`.  Since the sums of element orders
-of p-groups are `1` modulo `p`, one has `a=1` modulo `p`, and hence
+Indeed, fix a nonidentity `h` in `C_q`.  The p-part and q-part of an element
+of the coset `Ph` commute.  Schur-Zassenhaus conjugates its q-part by an
+element of `P` to `h`, so every element of `Ph` is P-conjugate to some
+`ch`, with `c` in `C`.  Moreover, `ch` and `c'h` are P-conjugate exactly
+when `c` and `c'` are C-conjugate.  The P-class of `ch` is `n` times the
+corresponding C-class and its elements have order `q o(c)`.  Thus each of
+the `q-1` nonidentity complement cosets contributes `nqB`, proving (6).
+
+**Theorem.** If `G` is psi-divisible, then `B|A`.  Writing `A=Ba`, one has
 
 \[
-  \gcd(a,n)=1. \tag{7}
+ a\mid F-1,\qquad F\mid n-a,qquad a<n,qquad q\mid B. \tag{7}
 \]
 
-Divisibility by `A` in (6) now gives `a|n(F-1)`, so (7) yields
+**Proof.** Since `C` and `P` are subgroups, divisibility by `B` in (6) gives
+`B|A`.  The sums of element orders of p-groups are `1` modulo `p`, so
+`a=1` modulo `p`.  As `n` is a power of `p`,
 
 \[
-  a\mid F-1. \tag{8}
+ \gcd(a,n)=1. \tag{8}
 \]
 
-The subgroup `C times C_q` has sum `BF`.  Its divisibility into (6) gives
+Divisibility by `A` in (6) gives `a|n(F-1)`, and hence `a|F-1`.  The
+subgroup `C times C_q` has sum `BF`; its divisibility into (6) gives
 
 \[
   F\mid a+n(F-1),
 \]
 
-and therefore `F|a-n`.  Finally, `a>n`: for each `d` in `D`, the sum of
-the orders of the elements `(c,d)` over `c` in `C` is at least `B`, and it
-is strictly greater than `B` when `d` is nonidentity.  Thus
+so `F|a-n`.  Equality `a=n` is impossible modulo `p`.  If `a>n`, then
+`a>=n+F>F-1`, contradicting `a|F-1`.  Therefore `a<n` and `F|n-a`.
+
+Finally, the fixed-point congruences for the action of `C_q` on the elements
+of `P`, weighted and unweighted, give
 
 \[
-  a\ge n+F>F-1,
+ n\equiv1\pmod q,\qquad B(a-1)=A-B\equiv0\pmod q. \tag{9}
 \]
 
-contradicting (8).  QED
+If `q` did not divide `B`, then `a` would be `1` modulo `q`.  This is
+incompatible with `1<a` and `a|q(q-1)`: if `q|a`, its residue is zero, and
+otherwise `a|q-1`, forcing `a<q`.  Thus `q|B`.  QED
+
+**Corollary.** If `P` is abelian, then a semidirect product
+`P semidirect C_q` with nontrivial action is not psi-divisible.
+
+**Proof.** Coprime action gives `P=C times D`, where `C=C_P(C_q)`, the
+action on `D` is fixed-point free, and `n=|D|`.  For every `d` in `D`,
+
+\[
+ \sum_{c\in C}o(c,d)\ge\sum_{c\in C}o(c)=B,
+\]
+
+with strict inequality when `d` is nonidentity.  Hence `A>nB`, or `a>n`,
+contrary to the theorem.  QED
 
 ## Remaining case
 
@@ -847,5 +864,6 @@ kernel or a cyclic prime-power complement, and cannot be a nontrivial
 semidirect product of an abelian p-group by a prime-order complement; it
 also cannot have an `A_4` quotient or a Frobenius quotient
 with kernel of order `8`, `16`, `32`, `64`, or `128`.  The general case
-with a noncyclic minimal normal p-subgroup and a larger complement, as well
-as the nonsolvable case, remains to be resolved.
+with a noncyclic minimal normal p-subgroup and a larger complement, the
+exceptional nonabelian-kernel branch in (7), and the nonsolvable case remain
+to be resolved.
