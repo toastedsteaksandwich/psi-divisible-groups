@@ -601,54 +601,77 @@ subgroups are normal.  The theorem forces every one of those Sylow subgroups
 on which the complement acts to be central, so the action is trivial.  The
 group is nilpotent, and Section 3 applies.
 
-## 6. A rank-one affine family
+## 6. Abelian p-groups with a prime complement
 
-Let
-
-\[
-  G=C_p^{r+m}\rtimes C_q,
-\]
-
-where `p` and `q` are distinct primes, the complement fixes an r-dimensional
-space, and it acts fixed-point freely on the remaining m-dimensional space.
-If `m>0`, then `G` is not psi-divisible.
-
-For `a_j=p^(j+1)-p+1`, direct counting gives
+**Theorem.** Let `P` be a finite abelian p-group and let `q` be a prime
+different from `p`.  A semidirect product with nontrivial action
 
 \[
-  \psi(G)=a_{r+m}+q(q-1)p^m a_r. \tag{6}
+  G=P\rtimes C_q
 \]
 
-If `r=0`, this is the Frobenius case of Section 4.  Suppose `r>0`.  The
-subgroup `C_p^r times C_q` has sum `a_r(q^2-q+1)`.  Divisibility of its sum
-into (6) implies
+is not psi-divisible.
+
+**Proof.** Write the coprime-action decomposition
 
 \[
-  a_r(q^2-q+1)\mid (p-1)(p^m-1). \tag{7}
+  P=C_P(C_q)\times[P,C_q]=C\times D,
 \]
 
-In particular, because `gcd(a_r,p-1)=1`, write `p^m-1=a_r h`.  Divisibility
-of `a_(r+m)` into (6) now gives
+and put
 
 \[
-  p^m+(p-1)h\mid q(q-1).
+ A=\psi(P),\quad B=\psi(C),\quad n=|D|,
+ \quad F=\psi(C_q)=q^2-q+1.
 \]
 
-Thus `q^2-q+1>p^m`.  But (7) also says
+The action on `D` is fixed-point free.  In every nonidentity complement
+coset, each element is conjugate by an element of `D` to a unique element
+`ch`, with `c` in `C` and `h` a fixed nonidentity element of `C_q`.
+Consequently,
 
 \[
-  q^2-q+1\mid (p-1)h
-  =\frac{(p-1)(p^m-1)}{a_r}<p^m,
+  \psi(G)=A+nq(q-1)B=A+n(F-1)B. \tag{6}
 \]
 
-a contradiction.
+Both `C` and `P` are subgroups.  If `G` were psi-divisible, divisibility by
+`B` in (6) would give `B|A`; write `A=Ba`.  Since the sums of element orders
+of p-groups are `1` modulo `p`, one has `a=1` modulo `p`, and hence
+
+\[
+  \gcd(a,n)=1. \tag{7}
+\]
+
+Divisibility by `A` in (6) now gives `a|n(F-1)`, so (7) yields
+
+\[
+  a\mid F-1. \tag{8}
+\]
+
+The subgroup `C times C_q` has sum `BF`.  Its divisibility into (6) gives
+
+\[
+  F\mid a+n(F-1),
+\]
+
+and therefore `F|a-n`.  Finally, `a>n`: for each `d` in `D`, the sum of
+the orders of the elements `(c,d)` over `c` in `C` is at least `B`, and it
+is strictly greater than `B` when `d` is nonidentity.  Thus
+
+\[
+  a\ge n+F>F-1,
+\]
+
+contradicting (8).  QED
 
 ## Remaining case
 
 A nonabelian psi-divisible group, if one exists, must therefore be
 nonnilpotent, cannot have a noncyclic 2-group quotient, cannot have all
 Sylow subgroups cyclic, cannot be a Frobenius group with either a p-group
-kernel or a cyclic prime-power complement, and cannot lie in the rank-one affine family of
-Section 6; it also cannot have an `A_4` quotient or a Frobenius quotient
-with kernel of order `8`, `16`, or `32`.  The general case with a noncyclic minimal normal p-subgroup and a
-larger complement, as well as the nonsolvable case, remains to be resolved.
+kernel or a cyclic prime-power complement, and cannot be a nontrivial
+semidirect product of an abelian p-group by a prime-order complement; it
+also cannot have an `A_4` quotient or a Frobenius quotient
+with kernel of order `8`, `16`, or `32`.  The general case with a noncyclic
+minimal normal p-subgroup and a larger complement, as well as the
+nonsolvable case, remains to be resolved.
