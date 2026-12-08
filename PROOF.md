@@ -1,0 +1,259 @@
+# Structural obstructions for psi-divisible groups
+
+For a finite group `G`, write
+
+\[
+  \psi(G)=\sum_{x\in G} o(x).
+\]
+
+The arguments below are exact; they do not use the finite-group search in
+`search.g`.  They do not yet settle the full nonabelian problem.
+
+## 1. Parity
+
+For every finite group `G`, `psi(G)` is odd.  Indeed, involutions and all
+elements of even order contribute even summands.  The remaining nonidentity
+elements occur in distinct inverse pairs, and each pair contributes twice an
+odd number.  The identity contributes `1`.
+
+Consequently, if `G` is psi-divisible and `H<G`, then
+
+\[
+  \frac{\psi(G)}{\psi(H)}
+\]
+
+is an odd integer greater than `1`, hence is at least `3`.
+
+## 2. Psi-divisible p-groups
+
+**Theorem.** A finite psi-divisible p-group is either trivial or cyclic of
+order `p`.
+
+**Proof.** First suppose that `P` is noncyclic.  Put
+
+\[
+  d=\dim_{\mathbf F_p}(P/\Phi(P))\ge 2,
+\]
+
+and let `M` run over the maximal subgroups of `P`.  The maximal subgroups are
+the inverse images of the hyperplanes of `P/Phi(P)`.  Their number is
+
+\[
+  t=\frac{p^d-1}{p-1},
+\]
+
+and every nonzero vector lies in
+
+\[
+  s=\frac{p^{d-1}-1}{p-1}
+\]
+
+hyperplanes.  Counting the contribution of each element to the sums over all
+maximal subgroups gives the exact identity
+
+\[
+  \sum_M\psi(M)=s\psi(P)+p^{d-1}\psi(\Phi(P)). \tag{1}
+\]
+
+For every p-group `X`, `psi(X)` is congruent to `1` modulo `p`.  If `P` were
+psi-divisible, then for every maximal subgroup `M`,
+
+\[
+  q_M=\frac{\psi(P)}{\psi(M)}
+\]
+
+would be an integer greater than `1` and congruent to `1` modulo `p`.
+In particular, `q_M >= p+1`, so `psi(M) <= psi(P)/(p+1)`.  Applying this to
+(1) yields
+
+\[
+  s\psi(P)+p^{d-1}\psi(\Phi(P))
+  \le \frac{t}{p+1}\psi(P).
+\]
+
+But
+
+\[
+  \frac{t}{p+1}-s=\frac{p-p^{d-1}}{p^2-1}\le 0,
+\]
+
+whereas `psi(Phi(P))>0`, a contradiction.
+
+It remains to consider `P=C_(p^a)`.  If `a>=2`, its maximal subgroup has
+order `p^(a-1)`, and
+
+\[
+  \psi(C_{p^j})=\frac{p^{2j+1}+1}{p+1}.
+\]
+
+Writing `u_j=psi(C_(p^j))`, one has
+
+\[
+  u_a-p^2u_{a-1}=1-p.
+\]
+
+Since `0<p-1<u_(a-1)`, `u_(a-1)` does not divide `u_a`.  Thus only the
+trivial group and `C_p` remain.  Both are psi-divisible.  QED
+
+**Corollary.** A finite nilpotent group is psi-divisible if and only if it is
+cyclic of square-free order.
+
+To see this, write `G` as the direct product of its Sylow subgroups `P_i`.
+For `L<=P_i`, apply psi-divisibility to
+
+\[
+  L\times\prod_{j\ne i}P_j.
+\]
+
+Multiplicativity of `psi` for direct products of coprime order cancels all
+other Sylow factors and shows that `P_i` is psi-divisible.  The theorem now
+applies to every `P_i`.  The converse follows from the same multiplicativity.
+
+## 3. Frobenius groups with p-group kernel
+
+**Theorem.** A Frobenius group with a nontrivial p-group kernel is not
+psi-divisible.
+
+**Proof.** Let `G=K semidirect H`, where `K` is the Frobenius kernel.  The
+nonidentity elements in the `|K|` conjugates of `H` partition `G-K`, so
+
+\[
+  \psi(G)=\psi(K)+|K|(\psi(H)-1). \tag{2}
+\]
+
+Since `K` is a p-group, `gcd(psi(K),|K|)=1`.  If `psi(K)` divided `psi(G)`,
+(2) would imply
+
+\[
+  \psi(K)\mid \psi(H)-1,
+\]
+
+and hence `psi(H)>psi(K)`.  If `psi(H)` also divided `psi(G)`, reducing (2)
+modulo `psi(H)` would give
+
+\[
+  \psi(H)\mid \psi(K)-|K|.
+\]
+
+For nontrivial `K`, however,
+
+\[
+  0<\psi(K)-|K|<\psi(K)<\psi(H),
+\]
+
+which is impossible.  QED
+
+## 4. Normal cyclic Sylow subgroups
+
+**Theorem.** Let `G` be psi-divisible and let `P` be a normal cyclic Sylow
+p-subgroup.  Then `P` is central in `G`.
+
+**Proof.** By Schur-Zassenhaus, write `G=P semidirect K`, and put
+
+\[
+  A=\psi(P),\quad n=|P|,\quad C=C_K(P),\quad
+  U=\psi(C),\quad V=\psi(K)-U.
+\]
+
+A nontrivial p-prime-order automorphism of a cyclic p-group is fixed-point
+free.  Therefore the elements in a coset `Px`, with `x in K`, contribute
+`A o(x)` when `x in C` and `n o(x)` otherwise.  Hence
+
+\[
+  \psi(G)=AU+nV. \tag{3}
+\]
+
+The subgroups `P times C` and `K` have sums `AU` and `U+V`, respectively.
+If `G` is psi-divisible, (3) gives
+
+\[
+  AU\mid nV,\qquad U+V\mid (A-n)U. \tag{4}
+\]
+
+Assume `V>0`.  Let `d=gcd(n,U)`.  Since `gcd(A,n)=1`, the first divisibility
+in (4) permits us to write
+
+\[
+  V=\frac{AU}{d}k
+\]
+
+with `k>=1`.  The second divisibility in (4) then implies
+
+\[
+  d+Ak\mid d(A-n). \tag{5}
+\]
+
+Set `g=gcd(d,k)`, `d=g d_1`, and `k=g k_1`.  Since `d` is a p-power and
+`A` is prime to `p`,
+
+\[
+  \gcd(d_1+A k_1,d_1)=1.
+\]
+
+After cancelling `g` in (5), it follows that
+
+\[
+  d_1+A k_1\mid A-n.
+\]
+
+This is impossible because `d_1+A k_1>A>A-n>0`.  Thus `V=0`, so `K`
+centralizes `P`.  QED
+
+**Corollary.** A finite group all of whose Sylow subgroups are cyclic is
+psi-divisible if and only if it is cyclic of square-free order.  In
+particular, there is no nonabelian psi-divisible group of square-free order.
+
+Indeed, such a group has a cyclic normal Hall subgroup, whose Sylow
+subgroups are normal.  The theorem forces every one of those Sylow subgroups
+on which the complement acts to be central, so the action is trivial.  The
+group is nilpotent, and Section 2 applies.
+
+## 5. A rank-one affine family
+
+Let
+
+\[
+  G=C_p^{r+m}\rtimes C_q,
+\]
+
+where `p` and `q` are distinct primes, the complement fixes an r-dimensional
+space, and it acts fixed-point freely on the remaining m-dimensional space.
+If `m>0`, then `G` is not psi-divisible.
+
+For `a_j=p^(j+1)-p+1`, direct counting gives
+
+\[
+  \psi(G)=a_{r+m}+q(q-1)p^m a_r. \tag{6}
+\]
+
+If `r=0`, this is the Frobenius case of Section 3.  Suppose `r>0`.  The
+subgroup `C_p^r times C_q` has sum `a_r(q^2-q+1)`.  Divisibility of its sum
+into (6) implies
+
+\[
+  a_r(q^2-q+1)\mid (p-1)(p^m-1). \tag{7}
+\]
+
+In particular, because `gcd(a_r,p-1)=1`, write `p^m-1=a_r h`.  Divisibility
+of `a_(r+m)` into (6) now gives
+
+\[
+  p^m+(p-1)h\mid q(q-1).
+\]
+
+Thus `q^2-q+1>p^m`.  But (7) also says
+
+\[
+  q^2-q+1\mid (p-1)h
+  =\frac{(p-1)(p^m-1)}{a_r}<p^m,
+\]
+
+a contradiction.
+
+## Remaining case
+
+A nonabelian psi-divisible group, if one exists, must therefore be
+nonnilpotent, cannot have all Sylow subgroups cyclic, cannot be a Frobenius
+group with p-group kernel, and cannot lie in the rank-one affine family of
+Section 5.  The general case with a noncyclic minimal normal p-subgroup and a
+larger complement, as well as the nonsolvable case, remains to be resolved.

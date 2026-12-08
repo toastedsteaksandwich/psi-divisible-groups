@@ -42,6 +42,14 @@ gap -q -A -c 'MAX_ORDER:=32;' search.g
 The recorded GAP 4.16.1 output is in `RESULTS.txt`. GitHub Actions reruns the
 full order-255 search and checks the result counts.
 
+## Deductive progress
+
+[`PROOF.md`](PROOF.md) contains arguments independent of the finite search.
+They classify nilpotent psi-divisible groups, rule out nonabelian groups with
+all Sylow subgroups cyclic (including every nonabelian group of square-free
+order), and eliminate two further semidirect-product families. The general
+nonabelian problem is not claimed to be solved.
+
 ## Sources
 
 - J. Harrington, L. Jones, and A. Lamarche, [Characterizing Finite Groups
