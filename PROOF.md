@@ -176,6 +176,106 @@ For `lambda=9`, positivity leaves `alpha=3,5,7`, giving the even values
 `36,90,252`.  Finally, `lambda=11` leaves only `alpha=3`, giving `132`.
 None is an odd integer satisfying the required inequalities.  QED
 
+It also excludes the next affine kernel once the action on its subspaces is
+used.
+
+**Corollary.** A psi-divisible group has no Frobenius quotient whose kernel
+is elementary abelian of order `16`.
+
+**Proof.** First put `k=16` in (3).  Multiplication by
+`alpha lambda beta` shows that
+
+\[
+  \lambda\beta(\alpha-1)=16\alpha(\beta-\lambda).
+\]
+
+All three quotients are odd, so `16` divides `alpha-1`; write
+`alpha=1+16a`.  Solving for `beta`, and putting `h=16-lambda`, gives
+
+\[
+  \beta=\frac{(1+16a)(16-h)}{1+ah}
+       =(16-h)+\frac{a(16-h)^2}{1+ah}. \tag{5}
+\]
+
+The inequalities `beta>alpha` and positivity of the denominator imply
+`lambda<16`, so `h` is a positive odd integer.  Since the numerator of the
+first expression in (5) is odd, integrality and oddness of `beta` force `a`
+to be even.  Also `gcd(a,1+ah)=1`, so (5) implies
+
+\[
+  1+ah\mid(16-h)^2,\qquad (a+1)h<15. \tag{6}
+\]
+
+Thus `h=1` or `3`.  If `h=3`, then `a=2`, but `7` does not divide `13^2`.
+If `h=1`, then `a+1` is a proper divisor of `15^2`; with `a` positive and
+even, this leaves `a=2,4,8`.  Hence the only possibilities are
+
+\[
+  (\alpha,\lambda,\beta)
+  =(33,15,165),(65,15,195),(129,15,215). \tag{7}
+\]
+
+Let `V` be the elementary abelian kernel and `H` the complement of the
+quotient.  The fixed-point-free action of `H` on the 15 nonzero vectors of
+`V` is semiregular, so `|H|` divides `15`.  Therefore `H` has order `3`,
+`5`, or `15`; in the last case it is cyclic.
+
+Suppose first that `H=C_3`.  As an `F_2 C_3`-module, `V` is the sum of two
+copies of the unique irreducible module of dimension two.  Its five
+invariant two-dimensional subspaces partition `V-{0}`.  Let `A_i` be their
+inverse images in `M`, and let `Q_i` be the inverse images of the associated
+subgroups `C_2^2 semidirect C_3`.  Put
+
+\[
+  \eta_i=\frac{\psi(G)}{\psi(A_i)},\qquad
+  \gamma_i=\frac{\psi(G)}{\psi(Q_i)}.
+\]
+
+The five `A_i` cover `M` with common intersection `N`; the five `Q_i` cover
+`G` with common intersection `L`.  The four complements in each `A_4`
+quotient give, respectively,
+
+\[
+ \sum_i\frac1{\eta_i}=\frac1\alpha+\frac4\beta,
+ \quad
+ \sum_i\frac1{\gamma_i}=1+\frac4\lambda,
+ \quad
+ \frac1{\gamma_i}-\frac1{\eta_i}
+       =\frac4\lambda-\frac4\beta. \tag{8}
+\]
+
+Here `3<=gamma_i<lambda`, and all the displayed quotients are odd integers.
+For the three cases in (7), the last right side in (8) is, respectively,
+`8/33`, `16/65`, and `32/129`.  Positivity forces `gamma_i=3`.  The resulting
+value of `eta_i` is `11`, `195/17`, and `129/11`, respectively.  The last
+two are not integers; in the first case all five `gamma_i` equal `3`, which
+contradicts the middle equation in (8), since `5/3` is not `19/15`.
+
+Suppose next that `H=C_5`.  Its action on the 15 hyperplanes of `V` has
+three orbits of length five.  If `delta_1,delta_2,delta_3` are the values of
+`psi(G)/psi(P)` on their inverse images, the hyperplane cover identity gives
+
+\[
+  \frac1{\delta_1}+\frac1{\delta_2}+\frac1{\delta_3}
+  =\frac15\left(\frac7\alpha+\frac8\beta\right). \tag{9}
+\]
+
+Each `delta_i` is odd and `alpha<delta_i<beta`.  In the three cases (7),
+the right side of (9) is `43/825`, `29/975`, and `59/3225`.  None is a sum
+of three reciprocals of odd integers in its indicated open interval.  This
+last bounded arithmetic check is reproduced exactly, using rational
+arithmetic, by `verify_frobenius_16.py`.
+
+Finally, if `H=C_15`, it is transitive on the hyperplanes.  Their quotient
+`delta` would satisfy
+
+\[
+  \frac{15}{\delta}=\frac7\alpha+\frac8\beta.
+\]
+
+The three possible values of `delta` are `2475/43`, `2925/29`, and
+`9675/59`, none an integer.  All possible complements are excluded.  QED
+
 ## 3. Psi-divisible p-groups
 
 **Theorem.** A finite psi-divisible p-group is either trivial or cyclic of
@@ -517,5 +617,5 @@ nonnilpotent, cannot have a noncyclic 2-group quotient, cannot have all
 Sylow subgroups cyclic, cannot be a Frobenius group with either a p-group
 kernel or a cyclic prime-power complement, and cannot lie in the rank-one affine family of
 Section 6; it also cannot have an `A_4` quotient or a Frobenius quotient
-with kernel of order `8`.  The general case with a noncyclic minimal normal p-subgroup and a
+with kernel of order `8` or elementary abelian of order `16`.  The general case with a noncyclic minimal normal p-subgroup and a
 larger complement, as well as the nonsolvable case, remains to be resolved.

@@ -47,8 +47,10 @@ full order-255 search and checks the result counts.
 [`PROOF.md`](PROOF.md) contains arguments independent of the finite search.
 They classify nilpotent psi-divisible groups, rule out nonabelian groups with
 all Sylow subgroups cyclic (including every nonabelian group of square-free
-order), and eliminate two further semidirect-product families. The general
-nonabelian problem is not claimed to be solved.
+order), and eliminate several semidirect-product and quotient families.  The
+small exact arithmetic certificate used for the elementary-abelian
+order-16 quotient is `verify_frobenius_16.py`.  The general nonabelian
+problem is not claimed to be solved.
 
 ## Sources
 
