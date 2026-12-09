@@ -74,4 +74,23 @@ theorem orderSeven_control_mod_73043 : 2 ^ 36521 % 73043 = 73042 := by
     set_option maxRecDepth 100000 in
       decide
 
+/-- Exact numerical data used to reduce a hypothetical `psi(C)=4459`. -/
+theorem psi4459_reduction_data :
+    4459 + 1 = 4 * 1115 ∧
+    (4459 + 1) % 8 ≠ 0 ∧
+    3 * 4459 - 1 = 2 ^ 6 * 209 ∧
+    1 + 63 * 64 < 4459 ∧
+    2 * 4096 - 1 > 4459 ∧
+    4459 - (2 * 2048 - 1) = 364 := by
+  decide
+
+/-- The five cyclic-maximal order-128 controls all miss `4459`. -/
+theorem psi4459_order128_controls :
+    2731 + 2732 = 5463 ∧
+    2731 + 64 * 2 = 2859 ∧
+    2731 + 32 * 2 + 32 * 4 = 2923 ∧
+    2731 + 64 * 4 = 2987 ∧
+    4459 ∉ ([5463, 2859, 2923, 2987] : List Nat) := by
+  decide
+
 end NormalizerArithmetic

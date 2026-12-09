@@ -1263,6 +1263,77 @@ They do not yet give groups: the next necessary step is to realize
 `B=4459` as `psi(C)` for a 2-group `C`, and then realize the required
 normalizer inside `P`.  Any proof that stops at the factorization is false.
 
+The first realizability condition can itself be reduced without enumerating
+groups.
+
+**Lemma.** If a 2-group `C` satisfies `psi(C)=4459`, then `C` is nonabelian
+and
+
+\[
+ |C|\in\{256,512,1024\}. \tag{10s}
+\]
+
+**Proof.** First suppose that `C` is abelian and put
+`Omega=C[2]={c:c^2=1}`.  Every nonidentity coset of `Omega` in `C` consists
+of elements whose orders are twice the order of that coset in `C/Omega`.
+The identity coset contributes `1+2(|Omega|-1)`, and hence
+
+\[
+ \psi(C)+1=2|\Omega|\psi(C/\Omega). \tag{10t}
+\]
+
+Write `|Omega|=2^r`.  The sum on the right is odd, so (10t) says
+`v_2(psi(C)+1)=r+1`.  But
+
+\[
+ 4459+1=4\cdot1115
+\]
+
+has 2-adic valuation `2`.  Thus `r=1`, which makes the abelian 2-group `C`
+cyclic.  For a cyclic 2-group of order `2^j`, however,
+
+\[
+ \psi(C)=\frac{2^{2j+1}+1}{3};
+\]
+
+equality with `4459` would say `2^(2j+1)=13376=2^6*209`, an impossibility.
+So `C` is nonabelian.
+
+Put `|C|=n`.  If `n<=64`, then the elementary bound
+`psi(C)<=1+(n-1)n` gives `psi(C)<=4033`.  If `n>=4096`, the fact that every
+nonidentity element has order at least `2` gives `psi(C)>=2n-1>4459`.
+For `n=2048`, start from the same lower bound `4095`.  The excess is only
+`364`, while each element of order greater than `2` contributes at least
+`2` to that excess.  Thus more than three quarters of the elements of `C`
+satisfy `c^2=1`.  This forces exponent `2`: if `I={c:c^2=1}` and `a in I`,
+then `I intersect aI` has more than `|C|/2` elements, all centralizing `a`;
+so `C_C(a)=C`.  Hence `I` is a subgroup, and `|I|>3|C|/4` forces `I=C`.
+That would give `psi(C)=4095`, a contradiction.
+
+It remains to remove `n=128`.  Exponent at most `32` would give
+`psi(C)<=1+127*32=4065`, while exponent `128` would make `C` cyclic.
+Thus `C` has a cyclic maximal subgroup of order `64`.  The standard
+classification of 2-groups with a cyclic maximal subgroup leaves
+
+\[
+ C_{64}\mathbin\times C_2,\quad M_{128},\quad D_{128},\quad
+ SD_{128},\quad Q_{128}.
+\]
+
+Since `psi(C_64)=2731`, direct calculation in the single outside coset gives
+respectively
+
+\[
+ 5463,\quad5463,\quad2859,\quad2923,\quad2987,
+\]
+
+never `4459`.  The only powers of `2` left are those in (10s).  QED
+
+This does not settle the hostile control: nonabelian groups of the three
+orders in (10s), and the required normalizer extension above them, still
+have to be treated structurally.  The calculation only prevents an
+arithmetic factor solution from being mistaken for a group.
+
 The first arithmetically possible case for the theorem is also impossible.
 
 **Corollary.** There is no psi-divisible semidirect product in the

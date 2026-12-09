@@ -68,6 +68,9 @@ reciprocal equation.  Do not try to prove the four-defect factor equation
 arithmetic solutions, even with the local ratio.  The live question is
 group realizability, beginning with whether a 2-group can have
 `psi(C)=4459` and support the required normalizer extension.
+Section 6 now proves that such a `C`, if it exists, is nonabelian of order
+`256`, `512`, or `1024`; this is a structural order reduction, not permission
+to replace the realizability proof by a SmallGroups search.
 
 On the nonsolvable side, Section 2 now excludes every `A_5` quotient by
 exact subgroup-incidence identities.  Generalize that cover method to

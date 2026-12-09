@@ -18,6 +18,7 @@ jobs:
       - run: python verify_frobenius_2power.py
       - run: python verify_normalizer.py
       - run: python verify_a5_quotient.py
+      - run: python verify_psi_4459.py
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
