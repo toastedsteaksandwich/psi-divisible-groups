@@ -85,4 +85,102 @@ theorem psi4459_subgroup_spectrum_data :
     4459 % 31 ≠ 0 := by
   decide
 
+theorem powTwo_mod_thirtyOne (n : Nat) :
+    2 ^ n % 31 = 1 ∨ 2 ^ n % 31 = 2 ∨ 2 ^ n % 31 = 4 ∨
+    2 ^ n % 31 = 8 ∨ 2 ^ n % 31 = 16 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [Nat.pow_succ, Nat.mul_mod]
+      rcases ih with h | h | h | h | h <;> simp [h]
+
+theorem powTwo_odd_mod_five (k : Nat) :
+    2 ^ (2 * k + 1) % 5 = 2 ∨ 2 ^ (2 * k + 1) % 5 = 3 := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+      have hexponent : 2 * (k + 1) + 1 = (2 * k + 1) + 2 := by omega
+      rw [hexponent, Nat.pow_add, Nat.mul_mod]
+      rcases ih with h | h <;> simp [h]
+
+theorem five_coprime_orderSeven_cofactor (k : Nat) :
+    Nat.Coprime 5 (21 * (2 ^ (2 * k + 1) + 1)) := by
+  rw [Nat.coprime_mul_iff_right]
+  constructor
+  · decide
+  · rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_rec]
+    rcases powTwo_odd_mod_five k with h | h
+    · have hw : (2 ^ (2 * k + 1) + 1) % 5 = 3 := by
+        rw [Nat.add_mod, h]
+      rw [hw]
+      decide
+    · have hw : (2 ^ (2 * k + 1) + 1) % 5 = 4 := by
+        rw [Nat.add_mod, h]
+      rw [hw]
+      decide
+
+theorem thirtyOne_coprime_orderSeven_cofactor (n : Nat) :
+    Nat.Coprime 31 (21 * (2 ^ n + 1)) := by
+  rw [Nat.coprime_mul_iff_right]
+  constructor
+  · decide
+  · rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_rec]
+    rcases powTwo_mod_thirtyOne n with h | h | h | h | h
+    all_goals
+      rw [Nat.add_mod, h]
+      decide
+
+/-- The arithmetic core of (10s): the two subgroup sums and `7 ∣ B`
+force `5 * 7 * 31 ∣ B` once the two ambient cofactors are coprime. -/
+theorem orderSeven_subgroup_spectrum
+    (B W : Nat)
+    (h15 : 15 ∣ 21 * B * W)
+    (h31 : 31 ∣ 21 * B * W)
+    (h7 : 7 ∣ B)
+    (hcop5 : Nat.Coprime 5 (21 * W))
+    (hcop31 : Nat.Coprime 31 (21 * W)) :
+    5 * 7 * 31 ∣ B := by
+  have h5ambient : 5 ∣ 21 * B * W := Nat.dvd_trans (by decide) h15
+  have h5product : 5 ∣ B * (21 * W) := by
+    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using h5ambient
+  have h5 : 5 ∣ B := hcop5.dvd_of_dvd_mul_right h5product
+  have h31product : 31 ∣ B * (21 * W) := by
+    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using h31
+  have h31B : 31 ∣ B := hcop31.dvd_of_dvd_mul_right h31product
+  have h35 : 5 * 7 ∣ B :=
+    (by decide : Nat.Coprime 5 7).mul_dvd_of_dvd_of_dvd h5 h7
+  exact (by decide : Nat.Coprime (5 * 7) 31).mul_dvd_of_dvd_of_dvd h35 h31B
+
+/-- Equation (10s) with the two cofactor coprimality facts discharged from
+the odd exponent itself. -/
+theorem orderSeven_subgroup_spectrum_from_exponent
+    (B k : Nat)
+    (h15 : 15 ∣ 21 * B * (2 ^ (2 * k + 1) + 1))
+    (h31 : 31 ∣ 21 * B * (2 ^ (2 * k + 1) + 1))
+    (h7 : 7 ∣ B) :
+    5 * 7 * 31 ∣ B := by
+  exact orderSeven_subgroup_spectrum B (2 ^ (2 * k + 1) + 1) h15 h31 h7
+    (five_coprime_orderSeven_cofactor k)
+    (thirtyOne_coprime_orderSeven_cofactor (2 * k + 1))
+
+/-- The combinatorial arithmetic core of the central p-torsion congruence
+(B1).  A future finite-group layer only has to provide the three hypotheses:
+the identity-coset sum, the sum decomposition, and divisibility of the
+remaining cosets. -/
+theorem centralPTorsion_sum_congruence
+    (p cardE psiE rest psiP : Nat)
+    (hpsi : psiP = psiE + rest)
+    (hE : psiE + (p - 1) = p * cardE)
+    (hrest : p * cardE ∣ rest) :
+    p * cardE ∣ psiP + (p - 1) := by
+  rcases hrest with ⟨k, hk⟩
+  refine ⟨1 + k, ?_⟩
+  calc
+    psiP + (p - 1) = (psiE + rest) + (p - 1) := by rw [hpsi]
+    _ = (psiE + (p - 1)) + rest := by ac_rfl
+    _ = p * cardE + rest := by rw [hE]
+    _ = p * cardE + p * cardE * k := by rw [hk]
+    _ = p * cardE * (1 + k) := by
+      simp only [Nat.mul_add, Nat.mul_one]
+
 end NormalizerArithmetic

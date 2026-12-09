@@ -59,7 +59,10 @@ lake build
 lake env lean Audit.lean
 ```
 
-The audit prints the axioms used by each formalized theorem.
+The audit prints the axioms used by each formalized theorem.  The Lean layer
+checks the normalizer identities, the prime-divisibility core of (10s), and
+the sum-decomposition core of (B1).  It does not yet formalize the finite-group
+facts which supply those arithmetic hypotheses.
 
 ## Deductive progress
 

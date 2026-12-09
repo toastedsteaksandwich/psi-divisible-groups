@@ -4,6 +4,9 @@ import NormalizerArithmetic
 #print axioms NormalizerArithmetic.normalizer_factor_identity
 #print axioms NormalizerArithmetic.orderSeven_defect_dvd_twentyOne
 #print axioms NormalizerArithmetic.orderSeven_factor_identity
+#print axioms NormalizerArithmetic.orderSeven_subgroup_spectrum
+#print axioms NormalizerArithmetic.orderSeven_subgroup_spectrum_from_exponent
+#print axioms NormalizerArithmetic.centralPTorsion_sum_congruence
 #print axioms NormalizerArithmetic.orderSeven_control_data
 #print axioms NormalizerArithmetic.orderSeven_control_mod_1699
 #print axioms NormalizerArithmetic.orderSeven_control_mod_73043
