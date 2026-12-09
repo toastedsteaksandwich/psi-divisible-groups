@@ -929,17 +929,189 @@ while (10b) gives
 \]
 
 The central-coset estimate (12), applied inside `K` (where `C` is normal),
-also gives `b>=m/delta`, with `delta=2` for odd `p` and `delta=4` for
-`p=2`.  Consequently every nonnormal case necessarily satisfies
+gives the slightly sharper bound
 
 \[
- m<\delta a,qquad n>vm^2+2m. \tag{10d}
+ b\mathrel{\ge}1+\frac{m-1}{\delta},\qquad
+ \delta=\begin{cases}2,&p\text{ odd},\\4,&p=2.\end{cases} \tag{10d}
 \]
 
-Indeed, the first inequality follows from `m/delta<=b<a`.  For the second,
+Indeed, the identity coset contributes `B`, while each of the other
+`m-1` cosets contributes at least `B/delta`.  Consequently every
+nonnormal case necessarily satisfies
+
+\[
+ m<\delta(a-1)+1,\qquad n>vm^2+2m. \tag{10e}
+\]
+
+The first inequality follows from (10d) and `b<a`.  For the second,
 `b<a` is equivalent to `(mv+1)D<W`.  The residue in (10b) makes either
 `D=1` or `D>=mv+1`; the first option gives `b=am/n<1`.  Hence
-`(mv+1)^2<W=vn+1`, which is exactly the second inequality in (10d).
+`(mv+1)^2<W=vn+1`, which is exactly the second inequality in (10e).
+
+There is a more revealing parametrization of the same equation.  Write
+
+\[
+ N=\frac nm,\qquad h=y,
+ \qquad D=1+mv(N-h). \tag{10f}
+\]
+
+Then the positive odd solutions belonging to a strict normalizer satisfy
+
+\[
+ D\mid h^2,\qquad D<h<aD,
+ \qquad b=\frac{aD}{h}. \tag{10g}
+\]
+
+To see this, use `W=vmN+1` in the definition `D=W-mvy`.  Since
+`D=1` modulo `mv`, one has `gcd(D,mv)=1`; hence `D|W^2` is equivalent to
+`D|h^2`.  Conversely that last divisibility makes `x=Wh/D` integral.
+The two strict inequalities in (10g) are exactly `1<b<a`.
+
+This also gives a factor form which is useful as a control on proposed
+arithmetic arguments.  Write `g=gcd(D,h)`, `D=gd_0`, and `h=gc_0`, with
+`gcd(c_0,d_0)=1`.  The divisibility `D|h^2` forces `d_0|g`; writing
+`g=d_0 k` gives
+
+\[
+ D=d_0^2k,\quad h=d_0kc_0,\quad
+ d_0<c_0<ad_0,\quad
+ d_0k(d_0+mvc_0)=W. \tag{10h}
+\]
+
+Moreover `psi(K)` and `B` are both `1` modulo `p`.  Interpreting their
+ratio in the local ring at `p`, (10g) therefore adds
+
+\[
+ c_0\equiv a d_0\pmod p. \tag{10i}
+\]
+
+Thus a divisor solution of (10b) is only an arithmetic control object; it
+still has to be the ratio of the sums of element orders of the two p-groups
+`C<K`.
+
+The smallest module in the normalizer is sometimes rigid enough to compute
+an actual group ratio, rather than merely an arithmetic candidate.
+
+**Lemma (odd-degree local module).** Put `f=ord_q(p)` and suppose that `f`
+is odd.  If `C` is nonnormal in `P`, there is a `C_q`-invariant subgroup
+`H`, with `C<H<=N_P(C)`, such that
+
+\[
+ H=C\mathbin{\times}C_p^f. \tag{10j}
+\]
+
+The cover equation (10) and its consequences (10a)--(10i) apply with this
+`H` in place of `K`.
+
+Writing `m=p^f`, `B=psi(C)`, and `L=(p-1)(m-1)`, one has
+
+\[
+ \psi(H)=mB+L,\qquad
+ \psi(H\rtimes C_q)=mFB+L. \tag{10k}
+\]
+
+In particular, the local ratio is exactly
+
+\[
+ \frac{\psi(H)}B=m+\frac LB,
+ \qquad m<\frac{\psi(H)}B
+ \le m+\frac{(p-1)(m-1)}q<a. \tag{10l}
+\]
+
+**Proof.** Put `K=N_P(C)` and let `C_q` act on the nontrivial p-group
+`K/C`.  The elementary abelian group `Omega_1(Z(K/C))` is a nonzero
+fixed-point-free `F_p C_q`-module.  Choose an irreducible submodule `V`.
+Every nontrivial irreducible `F_p C_q`-module has dimension `f`, so the
+inverse image `H` of `V` has `[H:C]=p^f=m`.
+
+Let `R=[H,C_q]` and `Z=R intersect C`.  Coprime action gives `H=CR`.
+Also `[C,R]=1`: if `sigma` generates `C_q`, conjugation by `x` and by
+`x^sigma` induces the same automorphism of the normal subgroup `C`, so
+`x^(-1)x^sigma` centralizes `C`.  Thus `Z=C_R(C_q)` is central in `R`
+and `R/Z` is the module `V`.
+
+Now `[R,R]<=Z`.  Since `R/Z` has exponent `p` and `Z` is central, the
+commutator induces a `C_q`-equivariant alternating map
+
+\[
+ \bigwedge^2 V\longrightarrow\Omega_1(Z).
+\]
+
+The target is a trivial module.  A nonzero invariant alternating form on
+the irreducible module `V` would be nondegenerate, which is impossible in
+odd dimension.  The map is therefore zero, and `R` is abelian.  Coprime
+action on the abelian group `R` now splits it as `R=Z times E`, where
+`E=[R,C_q]` is elementary abelian of order `m`.  Since `Z<=C` and `R`
+centralizes `C`, this proves `H=C times E`.
+
+For each nonidentity `c` in `C`, adjoining `E` does not change its order.
+The identity fibre contributes `psi(E)=1+p(m-1)`, giving
+
+\[
+ \psi(H)=m(B-1)+1+p(m-1)=mB+(p-1)(m-1).
+\]
+
+In `E semidirect C_q`, the `m(q-1)` elements outside `E` have order `q`.
+Their fibres contribute `mq(q-1)B`, which proves the second formula in
+(10k).  Finally (7) gives `q|B`, and `H<P` gives the strict upper bound
+in (10l).  QED
+
+For `q=7` and `p=2`, one has `f=3`, `m=8`, and `L=7`.  Thus every
+nonnormal order-seven branch, regardless of the size of `N_P(C)/C`,
+contains `H=C times C_2^3` and necessarily has
+
+\[
+ \psi(H)=8B+7,\qquad
+ \psi(H\rtimes C_7)=344B+7,\qquad
+ \frac{\psi(H)}B=8+\frac7B\le9. \tag{10m}
+\]
+
+Equating the exact local ratio with the factor form (10h) makes the
+remaining arithmetic much narrower.  In the notation of the lemma, put
+
+\[
+ t=ad_0-mc_0>0.
+\]
+
+Equations (10h) and (10l) give
+
+\[
+ B=\frac{Lc_0}{t},\qquad
+ c_0=\frac{ad_0-t}{m},\qquad
+ d_0k(Fd_0-vt)=W. \tag{10n}
+\]
+
+Since `gcd(c_0,d_0)=1`, one has
+`gcd(t,c_0)=gcd(a,c_0)`.  The integrality of `B` therefore implies
+
+\[
+ \frac{t}{\gcd(t,c_0)}\mid L,
+ \qquad t\le aL. \tag{10o}
+\]
+
+This bound on the defect `t` is independent of `|P|`.
+
+For `q=7`, `p=2`, `a=21`, one has `m=8`, `L=7`, and `v=2`.
+Because `7|B`, the first equation in (10n) says that `c_0/t=B/7` is an
+integer.  Also `gcd(t,d_0)=1`, so `t|c_0` and
+`t=21d_0-8c_0` force
+
+\[
+ t\in\{1,3,7,21\}.
+\]
+
+The congruences (7) and (9) write `n=2^e` with `e=6` modulo `42`.
+Thus the entire nonnormal order-seven branch now requires
+
+\[
+ 2^{e+1}+1=d_0k(43d_0-2t),\qquad
+ d_0^2k\equiv1\pmod {16}, \tag{10p}
+\]
+
+where `t` is one of the four displayed divisors, `c_0=(21d_0-t)/8` is
+an integer, and the two factors `d_0` and `43d_0-2t` are coprime.  This is
+a necessary factorization, not yet a proof that the branch is empty.
 
 The first arithmetically possible case for the theorem is also impossible.
 
@@ -1131,4 +1303,8 @@ remain to be resolved.  The theorem above removes the entire normal
 fixed-subgroup branch for prime complements; the counterexample (16) shows
 why divisibility and fixed-point structure alone cannot remove the remaining
 branch without also using the arithmetic in (7) and the normalizer equation
-(10).
+(10).  Equations (10f)--(10i) reduce that equation to a constrained
+factorization of `W`, while (10j)--(10m) compute an actual local group ratio
+whenever `ord_q(p)` is odd, even inside a larger normalizer quotient.  The
+even-degree local modules and the remaining exact divisibility conditions
+are still open.

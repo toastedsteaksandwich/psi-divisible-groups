@@ -40,7 +40,13 @@ gap -q -A -c 'MAX_ORDER:=32;' search.g
 ```
 
 The recorded GAP 4.16.1 output is in `RESULTS.txt`. GitHub Actions reruns the
-full order-255 search and checks the result counts.
+full order-255 search and checks the result counts.  The proof-directed exact
+arithmetic certificates are independent of GAP:
+
+```sh
+python verify_frobenius_2power.py
+python verify_normalizer.py
+```
 
 ## Deductive progress
 
@@ -52,7 +58,10 @@ particular, a p-group-by-prime semidirect product is excluded whenever the
 fixed-point subgroup is normal; an explicit extraspecial construction also
 shows why the stronger fixed-point ratio conjecture is false.  The
 small exact arithmetic certificate used for the elementary-abelian
-2-power quotient arguments is `verify_frobenius_2power.py`.  The general
+2-power quotient arguments is `verify_frobenius_2power.py`.  The
+normalizer certificate `verify_normalizer.py` records an important hostile
+control: the reciprocal equation has order-seven survivors which the exact
+group-theoretic normalizer ratio excludes.  The general
 nonabelian problem is not claimed to be solved.  `RESEARCH_PROMPT.md`
 contains a proof-focused prompt for continuing the global argument without
 silently assuming that the property is inherited by subgroups or quotients.

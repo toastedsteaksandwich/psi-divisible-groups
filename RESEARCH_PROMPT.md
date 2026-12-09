@@ -59,8 +59,13 @@ inside `N_P(C)` and the central-coset estimates (12), while (10) gives an
 exact reciprocal Diophantine equation.  Here `N_P(C)/C` has p-power order
 congruent to `1` modulo `q`.  Combine these facts rather than reviving the
 now-disproved fixed-point ratio conjecture.  In particular, use the
-necessary bounds (10d) before any divisor search; they make the first
-normalizer index bounded in terms of `q`, independently of `|P|`.
+necessary bounds (10d)--(10e) and the factor form (10h) before any divisor
+search; they make the first normalizer index bounded in terms of `q`,
+independently of `|P|`.  In the order-seven branch, test any apparent
+`m=8` survivor against the exact group-theoretic ratio (10m), not just the
+reciprocal equation.  The real residue is the four-defect coprime-factor
+problem (10p); either solve it for every `e=6` modulo `42`, or use additional
+p-group structure to show that its factors cannot be realized.
 
 An acceptable response must do one of the following:
 
@@ -72,3 +77,40 @@ An acceptable response must do one of the following:
 Use exact arithmetic.  A small script may certify a finite Diophantine
 case obtained from a proof, but exhaustive group-order search is diagnostic
 only and cannot be the conclusion.
+
+## Discovery and verification protocol
+
+The search follows the workflow described in Appendix B of
+[Alpöge--Furman](https://arxiv.org/pdf/2608.13637).  Its epistemic contract
+is fixed in advance: report a global proof only after every reduction is justified;
+otherwise report exactly the structural reduction or counterexample that
+survives.  Confidence and finite searches are not evidence.
+
+Run distinct proof passes rather than repeatedly varying one conjecture:
+
+1. subgroup-cover identities and their reciprocal-integer constraints;
+2. the normalizer tower of `C_P(C_q)` and its exact Frobenius-quotient
+   equations;
+3. minimal-normal-subgroup reductions for solvable groups;
+4. subgroup-spectrum obstructions for almost simple groups.
+
+Every pass must state its first unsupported step and test it against the
+same hostile controls:
+
+- cyclic square-free groups, which must remain valid positive examples;
+- `S_3`, `A_4`, `Q_8`, and small Frobenius groups, whose sums and cover
+  identities are known exactly;
+- the extraspecial example (16), which defeats any universal fixed-point
+  ratio bound;
+- integer tuples satisfying (7) and (10), which defeat any argument that
+  silently promotes necessary arithmetic to group existence or
+  nonexistence.
+
+A surviving lemma is then checked in three separate ways: search for the
+smallest symbolic counterexample, rederive it from the statement without
+using the discovery calculation, and identify its equality cases.  A
+harness may falsify a proposed lemma or certify a finite arithmetic residue
+left by a proof, but it must not turn a bounded catalogue search into the
+conclusion.  Failed directions should also be dualized: for example, after
+the lower fixed-point-ratio route fails, study the reciprocal quotients
+along the normalizer tower rather than trying a slightly weaker ratio bound.

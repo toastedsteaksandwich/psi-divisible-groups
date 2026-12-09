@@ -15,3 +15,5 @@ jobs:
           grep -qx 'cyclic_subgroup_filter_survivors=115' actual.txt
           grep -qx 'noncommuting_pair_filter_survivors=1' actual.txt
           grep -qx 'psi_divisible_hits=0' actual.txt
+      - run: python verify_frobenius_2power.py
+      - run: python verify_normalizer.py
