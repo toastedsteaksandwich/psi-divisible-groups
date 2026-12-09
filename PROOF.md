@@ -598,6 +598,28 @@ For the two rows in (14), this would make `epsilon` equal to
 
 ## 3. Psi-divisible p-groups
 
+We first record a congruence that applies to every p-group, independently of
+psi-divisibility.
+
+**Lemma (central p-torsion congruence).** Let `P` be a nontrivial p-group and
+put `E=Omega_1(Z(P))`.  Then
+
+\[
+ p\,|E|\mid\psi(P)+p-1. \tag{B1}
+\]
+
+**Proof.** The identity coset contributes
+
+\[
+ \psi(E)=1+p(|E|-1)=p|E|-p+1.
+\]
+
+If the nonidentity coset `xE` has order `p^j` in `P/E`, then
+`(xe)^(p^j)=x^(p^j)` for every `e in E`, because `E` is central and has
+exponent `p`.  This common power lies in `E`, so all elements of the coset
+have the same order, either `p^j` or `p^(j+1)`.  Its contribution is
+therefore divisible by `p|E|`.  Summing the cosets proves (B1).  QED
+
 **Theorem.** A finite psi-divisible p-group is either trivial or cyclic of
 order `p`.
 
@@ -1273,12 +1295,8 @@ groups.
  |C|\in\{256,512,1024\}. \tag{10s}
 \]
 
-**Proof.** Put `E=Omega_1(Z(C))`, the elementary abelian subgroup of central
-elements of order at most `2`, and write `|E|=2^r`.  Every nonidentity coset
-`xE` consists of elements of one common even order: if `xE` has order `2^j`
-in `C/E`, then `(xe)^(2^j)=x^(2^j)` for every `e in E`, and this common
-power lies in `E`.  Thus the contribution of `xE` is divisible by `2|E|`.
-The identity coset contributes `psi(E)=2|E|-1`, and hence
+**Proof.** Put `E=Omega_1(Z(C))` and write `|E|=2^r`.  The central
+p-torsion congruence (B1) gives
 
 \[
  2|E|\mid\psi(C)+1. \tag{10t}
