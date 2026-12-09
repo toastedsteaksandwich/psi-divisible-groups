@@ -67,11 +67,10 @@ reciprocal equation.  Do not try to prove the four-defect factor equation
 (10p) empty: equations (10q)--(10r) give an infinite family of exact
 arithmetic solutions, even with the local ratio.  Section 6 now proves that
 the displayed `psi(C)=4459` family is nevertheless not group-realizable:
-the central p-torsion congruence first forces cyclic center and reduces the
-possible orders to `256`, `512`, or `1024`, after which the required
-subgroups `C_32 times C_2^3`, `C_16 times C_2^3`, or
-`C_8 times C_2^3` contradict divisibility.  Use the same subgroup-spectrum
-test on other factor solutions; do not replace it by a SmallGroups search.
+the forced `C_2^3` and `C_2^4` subgroups imply the universal condition
+`5*7*31 | psi(C)`, which `4459` violates.  Impose this subgroup-spectrum
+condition on other factor solutions; do not replace it by a SmallGroups
+search.
 
 On the nonsolvable side, Section 2 now excludes every `A_5` quotient by
 exact subgroup-incidence identities.  Generalize that cover method to

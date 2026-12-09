@@ -7,6 +7,4 @@ import NormalizerArithmetic
 #print axioms NormalizerArithmetic.orderSeven_control_data
 #print axioms NormalizerArithmetic.orderSeven_control_mod_1699
 #print axioms NormalizerArithmetic.orderSeven_control_mod_73043
-#print axioms NormalizerArithmetic.psi4459_reduction_data
-#print axioms NormalizerArithmetic.psi4459_order128_controls
 #print axioms NormalizerArithmetic.psi4459_subgroup_spectrum_data

@@ -77,9 +77,8 @@ control: even the exact local ratio has infinitely many arithmetic
 order-seven survivors, so group realizability is essential.  The certificate
 `verify_a5_quotient.py` checks the finite arithmetic residue in the symbolic
 proof excluding every `A_5` quotient.  The certificate
-`verify_psi_4459.py` checks the exact arithmetic in the structural reduction
-and subgroup-spectrum exclusion of the hostile normalizer control; it does
-not enumerate groups.  The general
+`verify_psi_4459.py` checks the subgroup-spectrum exclusion of the hostile
+normalizer control; it does not enumerate groups.  The general
 nonabelian problem is not claimed to be solved.  `RESEARCH_PROMPT.md`
 contains a proof-focused prompt for continuing the global argument without
 silently assuming that the property is inherited by subgroups or quotients.

@@ -1285,133 +1285,35 @@ They do not yet give groups: the next necessary step is to realize
 `B=4459` as `psi(C)` for a 2-group `C`, and then realize the required
 normalizer inside `P`.  Any proof that stops at the factorization is false.
 
-The first realizability condition can itself be reduced without enumerating
-groups.
+The ambient subgroup spectrum supplies a condition missing from (10p).
 
-**Lemma.** If a 2-group `C` satisfies `psi(C)=4459`, then `Z(C)` is cyclic,
-`C` is nonabelian, and
+**Lemma.** In the `q=7`, `p=2`, `a=21` nonnormal branch,
 
 \[
- |C|\in\{256,512,1024\}. \tag{10s}
+ 1085=5\cdot7\cdot31\mid B. \tag{10s}
 \]
 
-**Proof.** Put `E=Omega_1(Z(C))` and write `|E|=2^r`.  The central
-p-torsion congruence (B1) gives
+**Proof.** Here `n=2^e` with `e=6` modulo `42`, and
 
 \[
- 2|E|\mid\psi(C)+1. \tag{10t}
+ T=\psi(G)=21B(2^{e+1}+1).
 \]
 
-But
+The local subgroup (10m) contains `E=C_2^3`, whose sum `15` must divide
+`T`.  Since `e+1` is odd, `5` does not divide `2^(e+1)+1`; hence `5|B`.
 
-\[
- 4459+1=4\cdot1115
-\]
+The nontrivial 2-group `C` has a central involution `z`.  Thus
+`<z> times E=C_2^4` is another subgroup of `G`, and its sum is `31`.
+The order of `2` modulo `31` is `5`, so no power of `2` is `-1` modulo
+`31`.  Therefore `31` divides neither `21` nor `2^(e+1)+1`, and `31|B`.
+Finally `7|B` is already part of (7), proving (10s).  QED
 
-has 2-adic valuation `2`.  Since `E` is nontrivial, (10t) forces `r=1`.
-An abelian 2-group has a unique involution exactly when it is cyclic, so
-`Z(C)` is cyclic and `C` itself cannot be abelian: for a cyclic 2-group of
-order `2^j`,
-
-\[
- \psi(C)=\frac{2^{2j+1}+1}{3};
-\]
-
-equality with `4459` would say `2^(2j+1)=13376=2^6*209`, an impossibility.
-
-Put `|C|=n`.  If `n<=64`, then the elementary bound
-`psi(C)<=1+(n-1)n` gives `psi(C)<=4033`.  If `n>=4096`, the fact that every
-nonidentity element has order at least `2` gives `psi(C)>=2n-1>4459`.
-For `n=2048`, start from the same lower bound `4095`.  The excess is only
-`364`, while each element of order greater than `2` contributes at least
-`2` to that excess.  Thus more than three quarters of the elements of `C`
-satisfy `c^2=1`.  This forces exponent `2`: if `I={c:c^2=1}` and `a in I`,
-then `I intersect aI` has more than `|C|/2` elements, all centralizing `a`;
-so `C_C(a)=C`.  Hence `I` is a subgroup, and `|I|>3|C|/4` forces `I=C`.
-That would give `psi(C)=4095`, a contradiction.
-
-It remains to remove `n=128`.  Exponent at most `32` would give
-`psi(C)<=1+127*32=4065`, while exponent `128` would make `C` cyclic.
-Thus `C` has a cyclic maximal subgroup of order `64`.  The standard
-classification of 2-groups with a cyclic maximal subgroup leaves
-
-\[
- C_{64}\mathbin\times C_2,\quad M_{128},\quad D_{128},\quad
- SD_{128},\quad Q_{128}.
-\]
-
-Since `psi(C_64)=2731`, direct calculation in the single outside coset gives
-respectively
-
-\[
- 5463,\quad5463,\quad2859,\quad2923,\quad2987,
-\]
-
-never `4459`.  The only powers of `2` left are those in (10s).  QED
-
-The order reduction alone does not settle the hostile control.  The ambient
-subgroup divisibilities do.
-
-**Corollary.** The infinite arithmetic family (10q)--(10r) cannot be
-realized by a psi-divisible group.
-
-**Proof.** In that family `B=4459`, `a=21`, `n=2^e` with
-`e=6` modulo `42`, and
-
-\[
- T=\psi(G)=4459\cdot21\,(2^{e+1}+1). \tag{10u}
-\]
-
-The odd-degree local module gives `H=C times E` with `E=C_2^3`.  For every
-cyclic subgroup `D<=C`,
-
-\[
- \psi(D\times E)=8\psi(D)+7 \tag{10v}
-\]
-
-must divide `T`.
-
-If `|C|=256`, then `C` has exponent at least `32`, since otherwise
-`psi(C)<=1+255*16=4081`.  Take `D=C_32`.  Formula (10v) gives
-
-\[
- \psi(D\times E)=8\cdot683+7=5471.
-\]
-
-The number `5471` is prime and the order of `2` modulo `5471` is the odd
-number `547`; hence it never divides `2^j+1`.  It also divides neither
-`4459` nor `21`, contradicting (10u).
-
-If `|C|=512`, the same bound gives exponent at least `16`.  For `D=C_16`,
-
-\[
- \psi(D\times E)=8\cdot171+7=1375=5^3\cdot11.
-\]
-
-But `e+1` is odd, so `5` divides none of the three factors in (10u), again
-a contradiction.
-
-Finally, if `|C|=1024`, its exponent is at least `8`, since
-`1+1023*4=4093<4459`.  For `D=C_8`,
-
-\[
- \psi(D\times E)=8\cdot43+7=351=3^3\cdot13.
-\]
-
-Now `e+1=7` modulo `42`, so `3` does not divide `e+1`.  The elementary
-lifting-the-exponent identity gives
-
-\[
- v_3(2^{e+1}+1)=v_3(2+1)+v_3(e+1)=1.
-\]
-
-Thus the 3-adic valuation of (10u) is only `2`, whereas divisibility by
-`351` requires at least `3`.  This is the final contradiction.  QED
-
-The point of (10q)--(10r) remains essential: the normalizer factor equation
-has infinitely many exact solutions, but the subgroup spectrum distinguishes
-arithmetic controls from groups.  Other values of `B` in the nonnormal
-order-seven branch are not yet excluded.
+In particular, the infinite arithmetic family (10q)--(10r) has `B=4459`,
+which is divisible by neither `5` nor `31`, so it has no group realization.
+Its role remains essential: the normalizer factor equation has infinitely
+many exact solutions, but the subgroup spectrum distinguishes arithmetic
+controls from groups.  Other values of `B` in the nonnormal order-seven
+branch are not yet excluded.
 
 The first arithmetically possible case for the theorem is also impossible.
 
