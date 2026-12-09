@@ -17,3 +17,10 @@ jobs:
           grep -qx 'psi_divisible_hits=0' actual.txt
       - run: python verify_frobenius_2power.py
       - run: python verify_normalizer.py
+      - run: python verify_a5_quotient.py
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+      - run: cd lean && lake env lean Audit.lean

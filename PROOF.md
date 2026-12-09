@@ -189,6 +189,119 @@ The inequality `beta>alpha` forces `alpha<9`.  For the only possibilities
 `alpha=3,5,7`, the displayed expression is respectively `6`, `15/2`, and
 `42/5`, never an odd integer.  QED
 
+The subgroup incidence geometry of `A_5` gives a stronger nonsolvable
+quotient obstruction.
+
+**Theorem.** A psi-divisible group has no quotient isomorphic to `A_5`.
+
+**Proof.** Suppose `N` is normal in `G` and `G/N=A_5`, and put
+`T=psi(G)`.  For `r=2,3,5`, let `X_r/N` be a subgroup of order `r`, and
+choose inverse images `A/N=A_4`, `D/N=D_10`, and `S/N=S_3`.  Define the
+odd integer quotients
+
+\[
+ \beta=\frac{T}{\psi(N)},\quad
+ x_r=\frac{T}{\psi(X_r)},\quad
+ a=\frac{T}{\psi(A)},\quad
+ d=\frac{T}{\psi(D)},\quad
+ s=\frac{T}{\psi(S)}.
+\]
+
+The group `A_5` has 15 subgroups of order `2`, 10 of order `3`, and 6 of
+order `5`.  Their nonidentity elements partition `A_5-{1}`, so
+
+\[
+ \frac{15}{x_2}+\frac{10}{x_3}+\frac6{x_5}
+ =1+\frac{30}{\beta}. \tag{A1}
+\]
+
+There are five subgroups `A_4`, six subgroups `D_10`, and ten subgroups
+`S_3`.  An involution lies in respectively one, two, and two of these;
+an element of order `3` lies in respectively two, zero, and one; an element
+of order `5` lies in respectively zero, one, and zero.  Counting the
+element-order contribution of every inverse image, and using (A1) to
+remove `beta`, gives
+
+\[
+ \frac5a=1+\frac{10}{x_3}-\frac6{x_5},\qquad
+ \frac6d=1+\frac{15}{x_2}-\frac{10}{x_3},\qquad
+ \frac{10}s=1+\frac{15}{x_2}-\frac6{x_5}. \tag{A2}
+\]
+
+Subgroup inclusion gives the strict inequalities
+
+\[
+ a<x_2,x_3,\qquad d<x_2,x_5,\qquad
+ s<x_2,x_3,\qquad \beta>x_2,x_3,x_5. \tag{A3}
+\]
+
+Adding the first two equations in (A2) and subtracting the third yields
+
+\[
+ \frac5a+\frac6d-\frac{10}s=1. \tag{A4}
+\]
+
+We classify its odd solutions `a,d,s>=3`.  Solving for `s` gives
+
+\[
+ s=\frac{10ad}{5d+6a-ad}. \tag{A5}
+\]
+
+For `a=3`, this is `15d/(d+9)`; integrality would make the even number
+`d+9` divide `135`, which is impossible.  For `a=5`, one obtains the
+family
+
+\[
+ (a,d,s)=(5,3r,5r),\qquad r\text{ odd}. \tag{A6}
+\]
+
+Now assume `a>5`.  If `d=3`, then `s=10-50/(a+5)`, leaving only
+`(45,3,9)`.  If `d=5`, then `s=50-1250/(a+25)`, leaving
+
+\[
+ (25,5,25),\quad(225,5,45),\quad(1225,5,49).
+\]
+
+If `a,d>=7`, positivity in (A5) is
+`(a-5)(d-6)<30`.  Checking the resulting finite rectangle gives
+
+\[
+\begin{gathered}
+ (9,9,45),(9,11,99),(9,13,585),(13,9,195),\\
+ (21,7,105),(25,7,175),(33,7,1155).
+\end{gathered} \tag{A7}
+\]
+
+It remains to impose (A1)--(A3).  In the family (A6), the first equation
+of (A2) forces `x_5=3k` and `x_3=5k`, where `k` is odd and `r<k`.
+The second equation then gives
+
+\[
+ \frac{15}{x_2}=\frac2r+\frac2k-1.
+\]
+
+Positivity and integrality leave only
+`(r,k)=(1,3),(1,13),(3,5)`.  In the first two cases (A1) gives
+`beta=x_3`, contradicting (A3); in the last case its right side would make
+`30/beta` negative.
+
+For every finite triple with `a>5`, positivity in the first equation of
+(A2), together with (A3), requires
+
+\[
+ d<x_5<\frac{6a}{a-5}. \tag{A8}
+\]
+
+Only four rows have an odd candidate in this interval.  For `(45,3,9)`,
+`x_5=5` makes `x_3=225/7`.  For `(25,5,25)`, `x_5=7` makes
+`x_3=175` and then `x_2=175/3`.  For `(9,9,45)`, the two choices
+`x_5=11,13` make `x_3=99,585`, respectively, but the reciprocal of
+`x_2` in (A2) is nonpositive.  Finally, `(9,11,99)` permits only
+`x_5=13`, again giving `x_3=585` and a negative reciprocal for `x_2`.
+All other rows have no candidate in (A8).  This contradiction proves the
+theorem.  The finite arithmetic following (A5) is independently certified
+by `verify_a5_quotient.py`.  QED
+
 The same equation also excludes Frobenius quotients whose kernel has order
 `8`.
 
@@ -1113,6 +1226,43 @@ where `t` is one of the four displayed divisors, `c_0=(21d_0-t)/8` is
 an integer, and the two factors `d_0` and `43d_0-2t` are coprime.  This is
 a necessary factorization, not yet a proof that the branch is empty.
 
+In fact, the factorization is not empty, even after imposing the exact
+local ratio.  This is an important hostile control.  Put
+
+\[
+ t=7,\qquad d_0=1699,\qquad c_0=4459,
+ \qquad 43d_0-2t=73043. \tag{10q}
+\]
+
+Direct modular exponentiation gives
+
+\[
+ 2^{283}\equiv-1\pmod {1699},\qquad
+ 2^{36521}\equiv-1\pmod {73043}. \tag{10r}
+\]
+
+Let `M=283*36521`, choose any positive integer `u=35` modulo `42`, and
+put `e+1=Mu`.  Since `M=-1` modulo `42`, one has `e=6` modulo `42`.
+Both quotients `(e+1)/283` and `(e+1)/36521` are odd, so the two coprime
+numbers in (10r) divide `2^(e+1)+1`.  With
+
+\[
+ k=\frac{2^{e+1}+1}{1699\cdot73043},
+\]
+
+equation (10p) follows.  Also both `1699` and `73043` are `3` modulo `16`, so
+`1699^2 k=1` modulo `16`.  Finally
+
+\[
+ B=\frac{7c_0}{t}=4459,
+ \qquad \frac{21d_0}{c_0}=8+\frac7B.
+\]
+
+Thus there are infinitely many exact arithmetic solutions through (10p).
+They do not yet give groups: the next necessary step is to realize
+`B=4459` as `psi(C)` for a 2-group `C`, and then realize the required
+normalizer inside `P`.  Any proof that stops at the factorization is false.
+
 The first arithmetically possible case for the theorem is also impossible.
 
 **Corollary.** There is no psi-divisible semidirect product in the
@@ -1288,6 +1438,54 @@ whereas `[P:C]=2^18=262,144`.  This proves (16).  Notice that this does not
 produce a psi-divisible semidirect product: for the order-three complement,
 condition (7) would require `232,941` to divide `6`.
 
+## 7. Coprime sums on abelian Hall factors
+
+There is a useful induction reduction outside the prime-complement setting.
+
+**Theorem.** Let `G` be psi-divisible, let `N` be a normal abelian Hall
+subgroup, and let `H` be a Schur--Zassenhaus complement.  If
+
+\[
+ \gcd(\psi(N),\psi(H))=1, \tag{18}
+\]
+
+then `G=N times H`, and both `N` and `H` are psi-divisible.  In particular,
+`N` is cyclic of square-free order.
+
+**Proof.** Every element of `G` is uniquely `nh`, with `n in N` and
+`h in H`.  If `m=o(h)`, then `(nh)^m` is a product of conjugates of `n`.
+They lie in the abelian group `N` and each has order `o(n)`, so
+
+\[
+ o(nh)\mid o(n)o(h).
+\]
+
+Summing over `N times H` gives
+
+\[
+ \psi(G)\le\psi(N)\psi(H). \tag{19}
+\]
+
+Both factors on the right divide `psi(G)`, and (18) makes their product
+divide `psi(G)`.  Thus equality holds in (19).
+
+If `H` acted nontrivially on `N`, choose `h in H` and `a in N` moved by
+`h`.  With the convention `a^h=h^(-1)ah`, the nontrivial coboundary
+`n=a^(-1)a^(h^(-1))` has norm `1` along the cyclic group generated by
+`h`.  Hence `o(nh)=o(h)<o(n)o(h)`, making
+(19) strict.  Therefore the action is trivial and `G=N times H`.
+
+Now `psi(G)=psi(N)psi(H)` because the two factors have coprime orders.
+For `L<=N`, apply psi-divisibility to `L times H` and cancel `psi(H)`;
+this gives `psi(L)|psi(N)`.  Applying the same argument to `N times J`
+for `J<=H` proves that `H` is psi-divisible.  The abelian classification
+then makes `N` cyclic of square-free order.  QED
+
+**Corollary.** A minimal-order nonabelian psi-divisible group has no
+nontrivial normal abelian Hall subgroup `N` satisfying (18).  Otherwise
+the theorem and minimality make both direct factors cyclic of square-free
+order, and their coprime direct product is cyclic of square-free order.
+
 ## Remaining case
 
 A nonabelian psi-divisible group, if one exists, must therefore be
@@ -1295,7 +1493,7 @@ nonnilpotent, cannot have a noncyclic 2-group quotient, cannot have all
 Sylow subgroups cyclic, cannot be a Frobenius group with either a p-group
 kernel or a cyclic prime-power complement, and cannot be a nontrivial
 semidirect product of an abelian p-group by a prime-order complement; it
-also cannot have an `A_4` quotient or a Frobenius quotient
+also cannot have an `A_4` or `A_5` quotient or a Frobenius quotient
 with kernel of order `8`, `16`, `32`, `64`, or `128`.  The general case
 with a noncyclic minimal normal p-subgroup and a larger complement, the
 exceptional nonnormal-fixed-subgroup branch in (7), and the nonsolvable case

@@ -52,4 +52,26 @@ assert solutions == [
 # The local-module ratio (10m) requires b=8+7/B for the integer B=psi(C).
 assert all(Fraction(7, b - 8).denominator != 1 for _, _, b in solutions)
 
-print("verified: arithmetic q=7 survivors fail the exact m=8 normalizer ratio")
+# A hostile control: infinitely many exponents satisfy every arithmetic condition
+# through (10p), including the exact local-module ratio.  Group realization remains.
+t, d0, second_factor = 7, 1699, 73043
+c0 = (21 * d0 - t) // 8
+B = 7 * c0 // t
+period = 283 * 36521
+assert is_prime(d0) and is_prime(second_factor)
+assert second_factor == 43 * d0 - 2 * t
+assert c0 == B == 4459 and Fraction(21 * d0, c0) == 8 + Fraction(7, B)
+assert pow(2, 283, d0) == d0 - 1
+assert pow(2, 36521, second_factor) == second_factor - 1
+assert period % 42 == 41
+for step in range(10):
+    multiplier = 35 + 42 * step
+    power = period * multiplier
+    assert power % 42 == 7
+    assert pow(2, power, d0) == d0 - 1
+    assert pow(2, power, second_factor) == second_factor - 1
+    # W=2^power+1 is 1 mod 16; d0 and the second factor are both 3 mod 16.
+    k_mod_16 = pow(d0 * second_factor, -1, 16)
+    assert d0 * d0 * k_mod_16 % 16 == 1
+
+print("verified: exact q=7 controls at degree 90 and an infinite (10p) family")

@@ -46,7 +46,19 @@ arithmetic certificates are independent of GAP:
 ```sh
 python verify_frobenius_2power.py
 python verify_normalizer.py
+python verify_a5_quotient.py
 ```
+
+The subtraction-free arithmetic reductions behind (10n)--(10p) also have a
+dependency-free Lean 4 formalization.  With Lean installed through `elan`:
+
+```sh
+cd lean
+lake build
+lake env lean Audit.lean
+```
+
+The audit prints the axioms used by each formalized theorem.
 
 ## Deductive progress
 
@@ -60,8 +72,10 @@ shows why the stronger fixed-point ratio conjecture is false.  The
 small exact arithmetic certificate used for the elementary-abelian
 2-power quotient arguments is `verify_frobenius_2power.py`.  The
 normalizer certificate `verify_normalizer.py` records an important hostile
-control: the reciprocal equation has order-seven survivors which the exact
-group-theoretic normalizer ratio excludes.  The general
+control: even the exact local ratio has infinitely many arithmetic
+order-seven survivors, so group realizability is essential.  The certificate
+`verify_a5_quotient.py` checks the finite arithmetic residue in the symbolic
+proof excluding every `A_5` quotient.  The general
 nonabelian problem is not claimed to be solved.  `RESEARCH_PROMPT.md`
 contains a proof-focused prompt for continuing the global argument without
 silently assuming that the property is inherited by subgroups or quotients.

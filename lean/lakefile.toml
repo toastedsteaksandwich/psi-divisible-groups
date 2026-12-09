@@ -1,0 +1,6 @@
+name = "psiDivisible"
+version = "0.1.0"
+defaultTargets = ["NormalizerArithmetic"]
+
+[[lean_lib]]
+name = "NormalizerArithmetic"

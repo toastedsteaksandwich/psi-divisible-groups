@@ -63,9 +63,17 @@ necessary bounds (10d)--(10e) and the factor form (10h) before any divisor
 search; they make the first normalizer index bounded in terms of `q`,
 independently of `|P|`.  In the order-seven branch, test any apparent
 `m=8` survivor against the exact group-theoretic ratio (10m), not just the
-reciprocal equation.  The real residue is the four-defect coprime-factor
-problem (10p); either solve it for every `e=6` modulo `42`, or use additional
-p-group structure to show that its factors cannot be realized.
+reciprocal equation.  Do not try to prove the four-defect factor equation
+(10p) empty: equations (10q)--(10r) give an infinite family of exact
+arithmetic solutions, even with the local ratio.  The live question is
+group realizability, beginning with whether a 2-group can have
+`psi(C)=4459` and support the required normalizer extension.
+
+On the nonsolvable side, Section 2 now excludes every `A_5` quotient by
+exact subgroup-incidence identities.  Generalize that cover method to
+other minimal simple quotients; do not assume the property descends to the
+quotient.  Section 7 separately removes normal abelian Hall factors when
+their psi-sums are coprime to those of a complement.
 
 An acceptable response must do one of the following:
 
@@ -93,6 +101,13 @@ Run distinct proof passes rather than repeatedly varying one conjecture:
    equations;
 3. minimal-normal-subgroup reductions for solvable groups;
 4. subgroup-spectrum obstructions for almost simple groups.
+
+Run these passes in parallel when independent agents are available.  Keep
+claimants and reviewers separate, and give reviewers a named failure mode
+rather than the generic instruction to "check the proof".  Formalize each
+stable, self-contained arithmetic reduction in Lean without `sorry`, and
+record `#print axioms`; the finite-group incidence arguments remain
+unformalized until their subgroup-counting interface is specified exactly.
 
 Every pass must state its first unsupported step and test it against the
 same hostile controls:
