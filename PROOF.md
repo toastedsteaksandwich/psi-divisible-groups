@@ -1266,38 +1266,40 @@ normalizer inside `P`.  Any proof that stops at the factorization is false.
 The first realizability condition can itself be reduced without enumerating
 groups.
 
-**Lemma.** If a 2-group `C` satisfies `psi(C)=4459`, then `C` is nonabelian
-and
+**Lemma.** If a 2-group `C` satisfies `psi(C)=4459`, then `Z(C)` is cyclic,
+`C` is nonabelian, and
 
 \[
  |C|\in\{256,512,1024\}. \tag{10s}
 \]
 
-**Proof.** First suppose that `C` is abelian and put
-`Omega=C[2]={c:c^2=1}`.  Every nonidentity coset of `Omega` in `C` consists
-of elements whose orders are twice the order of that coset in `C/Omega`.
-The identity coset contributes `1+2(|Omega|-1)`, and hence
+**Proof.** Put `E=Omega_1(Z(C))`, the elementary abelian subgroup of central
+elements of order at most `2`, and write `|E|=2^r`.  Every nonidentity coset
+`xE` consists of elements of one common even order: if `xE` has order `2^j`
+in `C/E`, then `(xe)^(2^j)=x^(2^j)` for every `e in E`, and this common
+power lies in `E`.  Thus the contribution of `xE` is divisible by `2|E|`.
+The identity coset contributes `psi(E)=2|E|-1`, and hence
 
 \[
- \psi(C)+1=2|\Omega|\psi(C/\Omega). \tag{10t}
+ 2|E|\mid\psi(C)+1. \tag{10t}
 \]
 
-Write `|Omega|=2^r`.  The sum on the right is odd, so (10t) says
-`v_2(psi(C)+1)=r+1`.  But
+But
 
 \[
  4459+1=4\cdot1115
 \]
 
-has 2-adic valuation `2`.  Thus `r=1`, which makes the abelian 2-group `C`
-cyclic.  For a cyclic 2-group of order `2^j`, however,
+has 2-adic valuation `2`.  Since `E` is nontrivial, (10t) forces `r=1`.
+An abelian 2-group has a unique involution exactly when it is cyclic, so
+`Z(C)` is cyclic and `C` itself cannot be abelian: for a cyclic 2-group of
+order `2^j`,
 
 \[
  \psi(C)=\frac{2^{2j+1}+1}{3};
 \]
 
 equality with `4459` would say `2^(2j+1)=13376=2^6*209`, an impossibility.
-So `C` is nonabelian.
 
 Put `|C|=n`.  If `n<=64`, then the elementary bound
 `psi(C)<=1+(n-1)n` gives `psi(C)<=4033`.  If `n>=4096`, the fact that every
