@@ -37,4 +37,23 @@ assert cyclic_maximal_values == {
 }
 assert TARGET not in cyclic_maximal_values.values()
 
-print("verified: psi(C)=4459 forces a nonabelian 2-group of order 256, 512, or 1024")
+
+def is_prime(n: int) -> bool:
+    return n > 1 and all(n % d for d in range(2, int(n**0.5) + 1))
+
+
+# Subgroup-spectrum obstructions inside C x C_2^3.
+assert 8 * cyclic_2group_psi(5) + 7 == 5471
+assert is_prime(5471) and is_prime(547)
+assert pow(2, 547, 5471) == 1 and 2 % 5471 != 1
+assert TARGET % 5471 and 21 % 5471
+
+assert 8 * cyclic_2group_psi(4) + 7 == 1375 == 5**3 * 11
+assert TARGET % 5 and 21 % 5
+# For every odd m, 2^m is 2 or 3 modulo 5, never -1.
+assert all((pow(2, m, 5) + 1) % 5 for m in range(1, 9, 2))
+
+assert 8 * cyclic_2group_psi(3) + 7 == 351 == 3**3 * 13
+assert TARGET % 3 and 21 % 9
+
+print("verified: the psi(C)=4459 arithmetic family has no group realization")

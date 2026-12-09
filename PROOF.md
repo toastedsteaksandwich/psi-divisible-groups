@@ -1349,10 +1349,69 @@ respectively
 
 never `4459`.  The only powers of `2` left are those in (10s).  QED
 
-This does not settle the hostile control: nonabelian groups of the three
-orders in (10s), and the required normalizer extension above them, still
-have to be treated structurally.  The calculation only prevents an
-arithmetic factor solution from being mistaken for a group.
+The order reduction alone does not settle the hostile control.  The ambient
+subgroup divisibilities do.
+
+**Corollary.** The infinite arithmetic family (10q)--(10r) cannot be
+realized by a psi-divisible group.
+
+**Proof.** In that family `B=4459`, `a=21`, `n=2^e` with
+`e=6` modulo `42`, and
+
+\[
+ T=\psi(G)=4459\cdot21\,(2^{e+1}+1). \tag{10u}
+\]
+
+The odd-degree local module gives `H=C times E` with `E=C_2^3`.  For every
+cyclic subgroup `D<=C`,
+
+\[
+ \psi(D\times E)=8\psi(D)+7 \tag{10v}
+\]
+
+must divide `T`.
+
+If `|C|=256`, then `C` has exponent at least `32`, since otherwise
+`psi(C)<=1+255*16=4081`.  Take `D=C_32`.  Formula (10v) gives
+
+\[
+ \psi(D\times E)=8\cdot683+7=5471.
+\]
+
+The number `5471` is prime and the order of `2` modulo `5471` is the odd
+number `547`; hence it never divides `2^j+1`.  It also divides neither
+`4459` nor `21`, contradicting (10u).
+
+If `|C|=512`, the same bound gives exponent at least `16`.  For `D=C_16`,
+
+\[
+ \psi(D\times E)=8\cdot171+7=1375=5^3\cdot11.
+\]
+
+But `e+1` is odd, so `5` divides none of the three factors in (10u), again
+a contradiction.
+
+Finally, if `|C|=1024`, its exponent is at least `8`, since
+`1+1023*4=4093<4459`.  For `D=C_8`,
+
+\[
+ \psi(D\times E)=8\cdot43+7=351=3^3\cdot13.
+\]
+
+Now `e+1=7` modulo `42`, so `3` does not divide `e+1`.  The elementary
+lifting-the-exponent identity gives
+
+\[
+ v_3(2^{e+1}+1)=v_3(2+1)+v_3(e+1)=1.
+\]
+
+Thus the 3-adic valuation of (10u) is only `2`, whereas divisibility by
+`351` requires at least `3`.  This is the final contradiction.  QED
+
+The point of (10q)--(10r) remains essential: the normalizer factor equation
+has infinitely many exact solutions, but the subgroup spectrum distinguishes
+arithmetic controls from groups.  Other values of `B` in the nonnormal
+order-seven branch are not yet excluded.
 
 The first arithmetically possible case for the theorem is also impossible.
 

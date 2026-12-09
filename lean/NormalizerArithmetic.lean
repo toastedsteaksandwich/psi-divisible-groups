@@ -93,4 +93,20 @@ theorem psi4459_order128_controls :
     4459 ∉ ([5463, 2859, 2923, 2987] : List Nat) := by
   decide
 
+/-- Arithmetic certificates for the cyclic-subgroup spectrum obstruction. -/
+theorem psi4459_subgroup_spectrum_data :
+    8 * 683 + 7 = 5471 ∧
+    2 ^ 547 % 5471 = 1 ∧
+    4459 % 5471 ≠ 0 ∧
+    21 % 5471 ≠ 0 ∧
+    8 * 171 + 7 = 5 ^ 3 * 11 ∧
+    4459 % 5 ≠ 0 ∧
+    21 % 5 ≠ 0 ∧
+    8 * 43 + 7 = 3 ^ 3 * 13 ∧
+    4459 % 3 ≠ 0 ∧
+    21 % 9 ≠ 0 := by
+  set_option exponentiation.threshold 1000 in
+    set_option maxRecDepth 10000 in
+      decide
+
 end NormalizerArithmetic

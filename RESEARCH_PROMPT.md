@@ -65,13 +65,13 @@ independently of `|P|`.  In the order-seven branch, test any apparent
 `m=8` survivor against the exact group-theoretic ratio (10m), not just the
 reciprocal equation.  Do not try to prove the four-defect factor equation
 (10p) empty: equations (10q)--(10r) give an infinite family of exact
-arithmetic solutions, even with the local ratio.  The live question is
-group realizability, beginning with whether a 2-group can have
-`psi(C)=4459` and support the required normalizer extension.
-Section 6 now proves that such a `C`, if it exists, has cyclic center and is
-nonabelian of order `256`, `512`, or `1024`; this is a structural order
-reduction, not permission to replace the realizability proof by a SmallGroups
-search.
+arithmetic solutions, even with the local ratio.  Section 6 now proves that
+the displayed `psi(C)=4459` family is nevertheless not group-realizable:
+the central p-torsion congruence first forces cyclic center and reduces the
+possible orders to `256`, `512`, or `1024`, after which the required
+subgroups `C_32 times C_2^3`, `C_16 times C_2^3`, or
+`C_8 times C_2^3` contradict divisibility.  Use the same subgroup-spectrum
+test on other factor solutions; do not replace it by a SmallGroups search.
 
 On the nonsolvable side, Section 2 now excludes every `A_5` quotient by
 exact subgroup-incidence identities.  Generalize that cover method to
