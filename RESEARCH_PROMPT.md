@@ -70,7 +70,20 @@ the displayed `psi(C)=4459` family is nevertheless not group-realizable:
 the forced `C_2^3` and `C_2^4` subgroups imply the universal condition
 `5*7*31 | psi(C)`, which `4459` violates.  Impose this subgroup-spectrum
 condition on other factor solutions; do not replace it by a SmallGroups
-search.
+search.  Equations (10t)--(10v) give a second hostile infinite family with
+`psi(C)=741055` which already satisfies `1085 | psi(C)` and every arithmetic
+condition through the exact local ratio.  The iterated spectrum lemma
+(10w)--(10x) excludes it, but (10y)--(10z) gives a third exact infinite
+control after the exponent-four base divisor `20615`; it too is excluded
+only by using all exponent alternatives.  The live task is to turn this
+iterated subgroup spectrum into a uniform contradiction, not to enumerate
+successive arithmetic controls.
+
+On the solvable side, Section 7 gives the Hall-sum defect equation and a
+global affine-cover obstruction: a faithful minimal normal Hall subgroup
+`C_p^d` forces the complement-cover number to exceed `2p+1` (or `3` for
+`p=2`).  Use the structure of solvable minimal covers or primitive solvable
+groups to close this branch without assuming inheritance by quotients.
 
 On the nonsolvable side, Section 2 now excludes every `A_5` quotient by
 exact subgroup-incidence identities.  Generalize that cover method to

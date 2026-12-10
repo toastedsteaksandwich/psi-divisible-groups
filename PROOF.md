@@ -1281,9 +1281,9 @@ equation (10p) follows.  Also both `1699` and `73043` are `3` modulo `16`, so
 \]
 
 Thus there are infinitely many exact arithmetic solutions through (10p).
-They do not yet give groups: the next necessary step is to realize
-`B=4459` as `psi(C)` for a 2-group `C`, and then realize the required
-normalizer inside `P`.  Any proof that stops at the factorization is false.
+They do not yet give groups.  Any proof that stops at the factorization is
+false; in fact, the subgroup-spectrum condition below rejects this entire
+family.
 
 The ambient subgroup spectrum supplies a condition missing from (10p).
 
@@ -1312,8 +1312,184 @@ In particular, the infinite arithmetic family (10q)--(10r) has `B=4459`,
 which is divisible by neither `5` nor `31`, so it has no group realization.
 Its role remains essential: the normalizer factor equation has infinitely
 many exact solutions, but the subgroup spectrum distinguishes arithmetic
-controls from groups.  Other values of `B` in the nonnormal order-seven
-branch are not yet excluded.
+controls from groups.
+
+Even condition (10s) does not make the arithmetic empty.  Write
+`B=1085h`.  The central p-torsion congruence (B1) gives `h=3` modulo `4`.
+Put `r=21/t`, so `r` is one of `1,3,7,21`.  Since
+`c_0/t=B/7=155h`, the defect equation in (10n) becomes
+
+\[
+ c_0=155th,\qquad
+ d_0=\frac{1+1240h}{r},\qquad
+ 43d_0-2t=\frac{1+53320h}{r}. \tag{10t}
+\]
+
+The two displayed quotients must be coprime, and (10p) is
+
+\[
+ 2^{e+1}+1
+ =k\frac{1+1240h}{r}\frac{1+53320h}{r}. \tag{10u}
+\]
+
+There is another exact infinite control satisfying all these conditions.
+Take
+
+\[
+ h=683,\quad t=7,\quad r=3,\quad B=c_0=741055,
+\]
+
+which gives
+
+\[
+ d_0=282307,qquad 43d_0-2t=12139187.
+\]
+
+The two latter numbers are coprime, both are `3` modulo `16`, and direct
+modular exponentiation gives
+
+\[
+ 2^{47051}=-1\pmod {282307},qquad
+ 2^{6069593}=-1\pmod {12139187}. \tag{10v}
+\]
+
+Put `M=lcm(47051,6069593)=285580420243`.  For any positive
+`u=7` modulo `42`, set `e+1=Mu`.  Both quotients by the two exponents in
+(10v) are odd, and `M=13` modulo `42`, so `e+1=7` modulo `42`.  Thus the
+two coprime factors divide `2^(e+1)+1`.  The resulting quotient `k` is `9`
+modulo `16`, and `d_0^2 k=1` modulo `16`.  Finally
+
+\[
+ \frac{7c_0}{t}=741055=B,\qquad
+ \frac{21d_0}{c_0}=8+\frac7B.
+\]
+
+Hence (10s) together with all arithmetic and exact-local-ratio conditions
+still does not eliminate the nonnormal order-seven branch.  The next lemma
+uses the sums of subgroups `D times C_2^3` with `D<=C`.
+
+**Lemma (iterated order-seven spectrum).** In the same branch:
+
+1. `C` is not elementary abelian.
+2. If `exp(C)=4`, then at least one of `53`, `191`, and `223` divides `B`.
+3. If `exp(C)>=8`, then `3*13|B`.
+4. If `exp(C)>=16`, then `5^3|B`.
+5. If `exp(C)>=32`, then `5471|B`.
+
+Consequently,
+
+\[
+ \begin{array}{c|c}
+ \exp(C)&\text{necessary divisor of }B\\ \hline
+ 4&20615q\quad(q\in\{53,191,223\}),\\
+ \ge8&803985,\\
+ \ge16&20099625,\\
+ \ge32&109965048375.
+ \end{array} \tag{10w}
+\]
+
+**Proof.** Suppose first that `C=C_2^(R-1)`.  Then
+`B=2^R-1`, and (10s), together with the orders of `2` modulo `7`, `5`,
+and `31`, gives `60|R`.  Choose `U<=C` of dimension `R-3`.  The subgroup
+`U times E` is elementary abelian of dimension `R`, so its sum
+
+\[
+ S=2^{R+1}-1
+\]
+
+must divide `T=21B(2^{e+1}+1)`.  But
+`gcd(S,B)=2^gcd(R+1,R)-1=1`.  Also `S` is coprime to `21`: the exponent
+`R+1` is `1` modulo `3` and is odd.  Finally a prime dividing both `S` and
+`2^(e+1)+1` would make the order of `2` modulo that prime both a divisor of
+the odd number `R+1` and even, which is impossible.  Thus `S` is coprime to
+`T`, a contradiction.  This proves (1).
+
+Now suppose `exp(C)=4` and choose `x in C` of order `4`.  Since
+`B>=20615`, the group is larger than `<x>`.  The normalizer condition in a
+finite p-group supplies a subgroup `X` of order `8` containing `<x>`.
+The exponent excludes `C_8`, so
+
+\[
+ X\cong C_4\times C_2,\quad D_8,\quad\text{or}\quad Q_8.
+\]
+
+Their sums are respectively `23`, `19`, and `27`, and hence
+
+\[
+ \psi(X\times E)=8\psi(X)+7
+   \in\{191,159,223\},\qquad159=3\cdot53. \tag{10x}
+\]
+
+The orders of `2` modulo `191` and `223` are the odd numbers `95` and
+`37`, so those primes do not divide `2^(e+1)+1`.  The order modulo `53` is
+`52`, with `-1` attained at exponent `26` modulo `52`; this cannot occur
+because `e+1` is odd.  None of the three primes divides `21`, proving (2).
+
+If `exp(C)>=8`, take `D=C_8`.  Then
+
+\[
+ \psi(D\times E)=8\cdot43+7=351=3^3\cdot13.
+\]
+
+Here `e+1=7` modulo `42`, so lifting the exponent gives
+`v_3(2^(e+1)+1)=1`, while `v_3(21)=1`.  Moreover `13` would divide the
+last factor only if `e+1=6` modulo `12`, incompatible modulo `6` with
+`e+1=7` modulo `42`.  Thus `3*13|B`, proving (3).
+
+For exponent at least `16`, the subgroup `C_16 times E` has sum
+
+\[
+ 8\cdot171+7=1375=5^3\cdot11.
+\]
+
+Since `e+1` is odd, `5` divides neither `21` nor `2^(e+1)+1`; hence
+`5^3|B`.  For exponent at least `32`, the subgroup `C_32 times E` has sum
+`8*683+7=5471`.  This is prime and the order of `2` modulo it is the odd
+number `547`, so `5471|B`.  This proves (4), (5), and the products in
+(10w).  QED
+
+The control `B=741055=5*7*31*683` satisfies none of the new alternatives in
+(10w), so it too has no group realization.
+
+The sharper divisibility in the exponent-four line still does not empty the
+factor equation.  Write `B=20615j`, put `s=21/t`, and take
+
+\[
+ j=1037,\qquad t=7,\qquad s=3,
+ \qquad B=c_0=21377755. \tag{10y}
+\]
+
+The corresponding factors are
+
+\[
+ d_0=\frac{1+23560j}{s}=8143907,
+ \qquad43d_0-2t=350187987=3\cdot659\cdot177131.
+\]
+
+They are coprime and both are `3` modulo `16`.  Exact modular
+exponentiation gives
+
+\[
+ \begin{aligned}
+ 2^{4071953}&=-1\pmod {8143907},&
+ 2^1&=-1\pmod3,\\
+ 2^{329}&=-1\pmod {659},&
+ 2^{88565}&=-1\pmod {177131}.
+ \end{aligned} \tag{10z}
+\]
+
+Their least common multiple is `L=118648098239405`, which is `35` modulo
+`42`.  For any positive `u=5` modulo `6`, set `e+1=Lu`.  All four
+quotients are odd and `e+1=7` modulo `42`, so the factors in (10z) divide
+`2^(e+1)+1`.  As before the resulting `k` is `9` modulo `16`, and the exact
+local ratio holds.  Thus there are infinitely many arithmetic survivors
+even after the exponent-four base divisor `20615` is imposed.
+
+They are not groups: the displayed
+`B=5*7*17*19*31*61` contains none of `53`, `191`, `223`, and also lacks
+`3*13`, so every exponent alternative in (10w) rejects it.  This is another
+hostile control showing that group-subgroup spectra, rather than the factor
+equation alone, do the eliminating.
 
 The first arithmetically possible case for the theorem is also impossible.
 
@@ -1532,6 +1708,125 @@ For `L<=N`, apply psi-divisibility to `L times H` and cancel `psi(H)`;
 this gives `psi(L)|psi(N)`.  Applying the same argument to `N times J`
 for `J<=H` proves that `H` is psi-divisible.  The abelian classification
 then makes `N` cyclic of square-free order.  QED
+
+Without the coprimality hypothesis, the same estimate still localizes the
+entire defect.
+
+**Proposition (Hall-sum defect).** Retain the setting of the theorem and put
+
+\[
+ A=\psi(N),\qquad B=\psi(H),\qquad g=\gcd(A,B),\qquad T=\psi(G).
+\]
+
+There is an odd integer `k` with `1<=k<=g` such that
+
+\[
+ T=\frac{AB}{g}k,qquad
+ \frac TA=\frac Bgk,qquad
+ \frac TB=\frac Agk. \tag{20}
+\]
+
+Moreover, `k=g` if and only if `H` centralizes `N`.  Thus a nontrivial
+action forces `g>=3` and `1<=k<g`.
+
+If in addition `N=C_p^d` is minimal normal in `G` and the action of `H` is
+faithful, then
+
+\[
+ \frac Bgk\equiv1\pmod p. \tag{21}
+\]
+
+For odd `p`, the integer on the left is therefore at least `2p+1`.  In the
+special case `g=3` and a nontrivial action, necessarily `k=1` and
+`B/3=1` modulo `p`.
+
+**Proof.** Since `A|T` and `B|T`, their least common multiple `AB/g`
+divides `T`; write `T=(AB/g)k`.  Estimate (19) gives `k<=g`, and parity of
+the sums makes `k` odd.  Equality `k=g` is equality in (19), which is
+equivalent to trivial action by the coboundary argument in the theorem.
+
+For the last assertion, fix `h!=1` in `H`.  Faithfulness makes
+`C_N(h)<N`.  The `N`-conjugacy classes in the coset `Nh` all have size
+`[N:C_N(h)]`, a positive power of `p`, and element order is constant on
+each class.  Hence every nonidentity coset contributes `0` modulo `p`, so
+
+\[
+ T\equiv A\equiv1\pmod p.
+\]
+
+Since `A` is invertible modulo `p`, (20) gives (21).  The quotient `T/A`
+is an odd integer greater than `1`; when `p` is odd, the first such integer
+congruent to `1` modulo `p` is `2p+1`.  If `g=3`, the only positive odd
+`k<g` is `1`.  QED
+
+The same congruence becomes global when covers of the complement are lifted
+to `G`.  Let `sigma(X)` denote the least number of proper subgroups covering
+a noncyclic finite group `X`.
+
+**Proposition (affine Hall cover obstruction).** Suppose that `G` is
+nonabelian and
+
+\[
+ G=N\rtimes H,qquad N=C_p^d,qquad (p,|H|)=1,
+\]
+
+where `N` is minimal normal in the psi-divisible group `G` and `H` acts
+faithfully.  Then `H` is noncyclic and
+
+\[
+ \sigma(H)>\begin{cases}2p+1,&p\text{ odd},\\3,&p=2.\end{cases} \tag{22}
+\]
+
+In particular, if `H` has an elementary-abelian quotient of rank at least
+two in characteristic `r`, then `r>2p` when `p` is odd (and `r>2` when
+`p=2`).  The same conclusion applies in particular to some Sylow prime
+`r` whenever `H` is nilpotent.
+
+**Proof.** For every subgroup `J<H`, the subgroup `NJ` is proper in `G`.
+The argument proving (21), applied one coset at a time inside `NJ`, gives
+
+\[
+ \psi(NJ)\equiv1\pmod p,
+ \qquad T=\psi(G)\equiv1\pmod p.
+\]
+
+Indeed the identity coset contributes `psi(N)=1` modulo `p`, while every
+coset `Nj` with `j!=1` is a union of `N`-conjugacy classes of size
+`[N:C_N(j)]`, a positive power of `p`: faithfulness makes every such
+centralizer proper.  Since `psi(NJ)|T`, the quotient
+
+\[
+ q_J=T/\psi(NJ)
+\]
+
+is an odd integer greater than one and is `1` modulo `p`.  Thus
+`q_J>=2p+1` for odd `p`, and `q_J>=3` for `p=2`.
+
+Now let `J_1,...,J_s` be a cover of `H` by proper subgroups.  The subgroups
+`NJ_i` cover `G`.  Moreover the weighted cover inequality is strict:
+
+\[
+ T<\sum_{i=1}^s\psi(NJ_i),
+\]
+
+because every element is counted at least once and all elements of the
+common subgroup `N` are counted `s>=2` times.  If `L=2p+1` for odd `p`
+and `L=3` for `p=2`, then each summand is at most `T/L`.  Hence
+`T<sT/L`, so `s>L`, proving (22).
+
+It remains only to justify that `H` is coverable.  If `H` were cyclic, its
+faithful irreducible action on the minimal normal module `N` would be
+fixed-point-free: after adjoining the eigenvalues of a generator, every
+eigenvalue has order `|H|`, so no nonidentity power has eigenvalue `1`.
+Then `G` would be a Frobenius group with p-group kernel, already excluded
+above.  Thus `H` is noncyclic.
+
+Finally a quotient `C_r^e` with `e>=2` maps onto `C_r^2`.  The inverse
+images of its `r+1` one-dimensional subspaces cover `H`, so
+`r+1>=sigma(H)>L`.  This gives the asserted bounds on `r`.  If `H` is
+nilpotent and noncyclic, at least one Sylow `r`-subgroup is noncyclic; its
+Frattini quotient, after killing the other Sylow factors, supplies such an
+elementary-abelian quotient.  QED
 
 **Corollary.** A minimal-order nonabelian psi-divisible group has no
 nontrivial normal abelian Hall subgroup `N` satisfying (18).  Otherwise
