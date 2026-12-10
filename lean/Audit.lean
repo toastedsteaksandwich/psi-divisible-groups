@@ -7,6 +7,10 @@ import NormalizerArithmetic
 #print axioms NormalizerArithmetic.orderSeven_subgroup_spectrum
 #print axioms NormalizerArithmetic.orderSeven_subgroup_spectrum_from_exponent
 #print axioms NormalizerArithmetic.centralPTorsion_sum_congruence
+#print axioms NormalizerArithmetic.congruentOne_modulus_lowerBound
+#print axioms NormalizerArithmetic.oddCongruentOne_oddModulus_lowerBound
+#print axioms NormalizerArithmetic.affineCover_arithmetic_bound
+#print axioms NormalizerArithmetic.affineHall_defect_identity
 #print axioms NormalizerArithmetic.orderSeven_control_data
 #print axioms NormalizerArithmetic.orderSeven_control_mod_1699
 #print axioms NormalizerArithmetic.orderSeven_control_mod_73043

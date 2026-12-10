@@ -183,4 +183,107 @@ theorem centralPTorsion_sum_congruence
     _ = p * cardE * (1 + k) := by
       simp only [Nat.mul_add, Nat.mul_one]
 
+/-- A nontrivial natural number congruent to `1` modulo `m` is at least
+`m + 1`. -/
+theorem congruentOne_modulus_lowerBound
+    (q m : Nat)
+    (hq : 1 < q)
+    (hmod : m ∣ q - 1) :
+    m + 1 ≤ q := by
+  rcases hmod with ⟨k, hk⟩
+  have hqeq : q = m * k + 1 := by omega
+  have hkne : k ≠ 0 := by
+    intro hkzero
+    subst k
+    simp at hqeq
+    omega
+  have hkpos : 1 ≤ k := Nat.pos_of_ne_zero hkne
+  have hmle : m * 1 ≤ m * k := Nat.mul_le_mul_left m hkpos
+  omega
+
+/-- If both the quotient and modulus are odd, the first nontrivial value
+congruent to `1` modulo `m` is at least `2*m + 1`.  Oddness is encoded by
+`2 ∣ q - 1` and `Coprime 2 m`. -/
+theorem oddCongruentOne_oddModulus_lowerBound
+    (q m : Nat)
+    (hq : 1 < q)
+    (hquotientOdd : 2 ∣ q - 1)
+    (hmodulusOdd : Nat.Coprime 2 m)
+    (hmod : m ∣ q - 1) :
+    2 * m + 1 ≤ q := by
+  rcases hmod with ⟨k, hk⟩
+  have hqeq : q = m * k + 1 := by omega
+  have hkne : k ≠ 0 := by
+    intro hkzero
+    subst k
+    simp at hqeq
+    omega
+  have hkpos : 0 < k := Nat.pos_of_ne_zero hkne
+  have htwoProduct : 2 ∣ m * k := by simpa [hk] using hquotientOdd
+  have htwoK : 2 ∣ k := hmodulusOdd.dvd_of_dvd_mul_left htwoProduct
+  rcases htwoK with ⟨j, hj⟩
+  have htwoLeK : 2 ≤ k := by
+    rw [hj]
+    have hjpos : 0 < j := by
+      by_cases hjzero : j = 0
+      · subst j
+        omega
+      · exact Nat.pos_of_ne_zero hjzero
+    omega
+  have hmul : m * 2 ≤ m * k := Nat.mul_le_mul_left m htwoLeK
+  omega
+
+/-- Arithmetic core of the lifted-cover obstruction after clearing the
+positive denominators in
+`t / L ≥ 1 + (t - 1) / beta`. -/
+theorem affineCover_arithmetic_bound
+    (t L beta : Nat)
+    (ht : 1 < t)
+    (hL : 0 < L)
+    (hcover : L * beta + L * (t - 1) ≤ t * beta) :
+    L < t ∧ L * (t - 1) ≤ beta * (t - L) := by
+  have hLt : L < t := by
+    by_cases h : L < t
+    · exact h
+    · have htL : t ≤ L := Nat.le_of_not_gt h
+      have hcollapse : L * beta + L * (t - 1) ≤ L * beta :=
+        Nat.le_trans hcover (Nat.mul_le_mul_right beta htL)
+      have hzero : L * (t - 1) = 0 := by omega
+      rcases Nat.mul_eq_zero.mp hzero with hLzero | htzero
+      · exact (Nat.ne_of_gt hL hLzero).elim
+      · have htm1 : 0 < t - 1 := Nat.sub_pos_of_lt ht
+        exact (Nat.ne_of_gt htm1 htzero).elim
+  constructor
+  · exact hLt
+  · have hdiff : L * (t - 1) ≤ t * beta - L * beta :=
+      Nat.le_sub_of_add_le (by simpa [Nat.add_comm] using hcover)
+    calc
+      L * (t - 1) ≤ t * beta - L * beta := hdiff
+      _ = (t - L) * beta := by rw [Nat.sub_mul]
+      _ = beta * (t - L) := by ac_rfl
+
+/-- Subtraction-safe arithmetic core of the affine Hall defect identity.
+The first two hypotheses are exactly `A + (p - 1) = p*n` and
+`T + (p - 1)D = p*n*B`; the fixed-space sum supplies `B ≤ D`. -/
+theorem affineHall_defect_identity
+    (p n A B T D : Nat)
+    (hA : A + (p - 1) = p * n)
+    (hT : T + (p - 1) * D = p * n * B)
+    (hBD : B ≤ D) :
+    A * B - T = (p - 1) * (D - B) := by
+  have hAB : A * B + (p - 1) * B = p * n * B := by
+    calc
+      A * B + (p - 1) * B = (A + (p - 1)) * B := by
+        rw [Nat.add_mul]
+      _ = p * n * B := by rw [hA]
+  have hbalance : A * B + (p - 1) * B = T + (p - 1) * D :=
+    hAB.trans hT.symm
+  have hmul : (p - 1) * B ≤ (p - 1) * D :=
+    Nat.mul_le_mul_left (p - 1) hBD
+  have hsub : A * B - T = (p - 1) * D - (p - 1) * B := by
+    omega
+  calc
+    A * B - T = (p - 1) * D - (p - 1) * B := hsub
+    _ = (p - 1) * (D - B) := by rw [Nat.mul_sub]
+
 end NormalizerArithmetic
