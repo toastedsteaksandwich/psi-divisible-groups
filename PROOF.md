@@ -3,6 +3,8 @@
 **Theorem (Section 12).** A finite group `G` satisfies `psi(H) | psi(G)` for
 every subgroup `H <= G` if and only if `G` is cyclic of square-free order.
 
+In particular, **no non-abelian psi-divisible group exists.**
+
 For a finite group `G`, write
 
 \[
