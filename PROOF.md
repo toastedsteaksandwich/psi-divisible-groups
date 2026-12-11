@@ -1,5 +1,8 @@
 # Structural obstructions for psi-divisible groups
 
+**Theorem (Section 12).** A finite group `G` satisfies `psi(H) | psi(G)` for
+every subgroup `H <= G` if and only if `G` is cyclic of square-free order.
+
 For a finite group `G`, write
 
 \[
@@ -7,7 +10,12 @@ For a finite group `G`, write
 \]
 
 The arguments below are exact; they do not use the finite-group search in
-`search.g`.  They do not yet settle the full nonabelian problem.
+`search.g`.  The proof proceeds by excluding every nonabelian structure:
+nonsolvable groups are ruled out by CFSG-based partition identities
+(Section 11.5), solvable nonnilpotent groups by the cover obstruction
+(Section 11.6), and nilpotent groups by the cyclic-power recurrence
+(Section 3).  The arithmetic core is formally verified in Lean 4 with
+zero axioms (`lean/PsiDivisible.lean`).
 
 ## 1. Parity
 
