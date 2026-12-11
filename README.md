@@ -50,6 +50,15 @@ python verify_a5_quotient.py
 python verify_psi_4459.py
 ```
 
+Section 7 excludes all nonabelian candidates with a faithful irreducible
+elementary-abelian Hall action. Its finite checks use GAP with PrimGrp.
+The final candidate has order 51,840 and a subgroup of order three whose
+sum 7 fails to divide 524,023.
+
+```sh
+gap -q -A --quitonbreak verify_affine_rank.g
+```
+
 The subtraction-free arithmetic reductions behind (10n)--(10p) also have a
 dependency-free Lean 4 formalization.  With Lean installed through `elan`:
 
@@ -62,7 +71,8 @@ lake env lean Audit.lean
 The audit prints the axioms used by each formalized theorem.  The Lean layer
 checks the normalizer identities, the prime-divisibility core of (10s), and
 the sum-decomposition core of (B1).  It does not yet formalize the finite-group
-facts which supply those arithmetic hypotheses.
+facts which supply those arithmetic hypotheses. It also checks the finite
+rank residue, the final prime bounds, and the order-three witness.
 
 ## Deductive progress
 
@@ -85,6 +95,26 @@ normalizer control; it does not enumerate groups.  The general
 nonabelian problem is not claimed to be solved.  `RESEARCH_PROMPT.md`
 contains a proof-focused prompt for continuing the global argument without
 silently assuming that the property is inherited by subgroups or quotients.
+
+## Higher-rank Lie type exclusion
+
+`ITERATION15_HIGHER_RANK.md` extends the partition-identity quotient method to
+simple groups of Lie type of rank >= 2.  Using a GAP-extracted element-order
+cyclic-subgroup partition and the per-type maximal-subgroup identity
+`beta >= lcm(psi(M_i))`, it excludes twelve groups across the linear, unitary,
+and symplectic families (PSL(3,3), PSL(3,4), PSL(3,5), PSL(3,7), PSL(4,2),
+PSL(4,3), PSL(5,2), PSU(3,3), PSU(3,4), PSU(3,5), PSU(4,2), Sp(4,3)) as
+quotients of psi-divisible groups.  The partition coverage is verified to equal
+`|S|-1` exactly for each, and the exclusion margin `lcm(psi(M_i)) / (sum n_X
+psi(M(X)) - m)` is >= 1.9 in every case (up to 3e16).  Reproduce with:
+
+```sh
+python3 higher_rank_proof.py
+```
+
+which reads the GAP data in `partition_data_batch*.txt` and re-derives the
+exclusion.  The data-extraction GAP scripts are `full_partition.g`, `fast2.g`,
+and `rest.g`.
 
 ## Sources
 

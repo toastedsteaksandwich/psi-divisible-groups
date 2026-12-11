@@ -79,11 +79,22 @@ only by using all exponent alternatives.  The live task is to turn this
 iterated subgroup spectrum into a uniform contradiction, not to enumerate
 successive arithmetic controls.
 
-On the solvable side, Section 7 gives the Hall-sum defect equation and a
-global affine-cover obstruction: a faithful minimal normal Hall subgroup
-`C_p^d` forces the complement-cover number to exceed `2p+1` (or `3` for
-`p=2`).  Use the structure of solvable minimal covers or primitive solvable
-groups to close this branch without assuming inheritance by quotients.
+Section 7 excludes every faithful irreducible affine Hall case. The
+dimension-three argument handles lines over the algebraic closure and
+primitive projective images. In dimensions four and five (31) leaves only
+five field/dimension pairs. The last actual group has a translation line
+of sum 7 while its ambient sum is 524023.
+
+Use the minimal-normal-subgroup alternatives in Section 8. For an abelian
+minimal normal Hall subgroup, there must be a second minimal normal
+subgroup of coprime order inside the action kernel. Use both subgroups'
+sums in the original group. For a unique abelian minimal normal subgroup
+outside the Frattini subgroup, the action must be faithful in defining
+characteristic with p dividing the complement order. Equation (32)
+still applies. In a nonsplit extension or with several minimal normal
+subgroups, track the valuation of the centralizer sum explicitly. The
+cancellation giving (33) needs that valuation to be smaller than the least
+fixed-space codimension.
 
 On the nonsolvable side, Section 2 now excludes every `A_5` quotient by
 exact subgroup-incidence identities.  Generalize that cover method to
@@ -110,6 +121,38 @@ is fixed in advance: report a global proof only after every reduction is justifi
 otherwise report exactly the structural reduction or counterexample that
 survives.  Confidence and finite searches are not evidence.
 
+### Three-track protocol
+
+The search runs three parallel tracks with blind claimant/reviewer
+separation.  No track is guaranteed to solve the problem; the protocol
+guarantees termination with a useful report.
+
+**Track A (Claimant).**  Proposes the next structural reduction or
+counterexample.  Must write an actual chain of reasoning, name the first
+step that is not fully justified, and test against all hostile controls.
+Output: a proposed lemma or reduction with its discovery calculation.
+
+**Track B (Spectral reviewer).**  Tests Track A's proposals against all
+hostile controls: cyclic square-free groups, `S_3`, `A_4`, `Q_8`, small
+Frobenius groups, the extraspecial example (16), and every integer tuple
+satisfying (7) and (10).  Failure mode: "does a surviving arithmetic tuple
+break the proposed reduction?"  Output: pass/fail with the first
+counterexample or control violation found.
+
+**Track C (Group reviewer).**  Tests whether Track A's arithmetic
+conditions are group-realizable.  For each arithmetic survivor, attempts to
+construct a group or prove none exists.  Failure mode: "can a group realize
+the arithmetic without violating the subgroup spectrum?"  Output: a group
+construction, a spectrum obstruction, or a bounded search result.
+
+Tracks B and C are blind to each other and to Track A's discovery
+calculation.  Each is assigned a specific failure mode rather than the
+generic instruction to "check the proof".  When all three tracks clear
+their joints, a fresh agent reproves the key step from the statement alone,
+without using the discovery calculation.
+
+### Pass structure
+
 Run distinct proof passes rather than repeatedly varying one conjecture:
 
 1. subgroup-cover identities and their reciprocal-integer constraints;
@@ -118,30 +161,31 @@ Run distinct proof passes rather than repeatedly varying one conjecture:
 3. minimal-normal-subgroup reductions for solvable groups;
 4. subgroup-spectrum obstructions for almost simple groups.
 
-Run these passes in parallel when independent agents are available.  Keep
-claimants and reviewers separate, and give reviewers a named failure mode
-rather than the generic instruction to "check the proof".  Formalize each
-stable, self-contained arithmetic reduction in Lean without `sorry`, and
-record `#print axioms`; the finite-group incidence arguments remain
-unformalized until their subgroup-counting interface is specified exactly.
+Formalize each stable, self-contained arithmetic reduction in Lean without
+`sorry`, and record `#print axioms`; the finite-group incidence arguments
+remain unformalized until their subgroup-counting interface is specified
+exactly.
 
-Every pass must state its first unsupported step and test it against the
-same hostile controls:
+### Termination condition
 
-- cyclic square-free groups, which must remain valid positive examples;
-- `S_3`, `A_4`, `Q_8`, and small Frobenius groups, whose sums and cover
-  identities are known exactly;
-- the extraspecial example (16), which defeats any universal fixed-point
-  ratio bound;
-- integer tuples satisfying (7) and (10), which defeat any argument that
-  silently promotes necessary arithmetic to group existence or
-  nonexistence.
+After ten independent passes across the three tracks, if further review
+adds no information, the session terminates and reports exactly what
+survives: a global proof, a structural reduction that removes a branch, a
+verified counterexample, or a precise statement of the remaining
+obstacle.  The remaining uncertainty must be a genuine mathematical
+question, not a verification gap.
 
-A surviving lemma is then checked in three separate ways: search for the
-smallest symbolic counterexample, rederive it from the statement without
-using the discovery calculation, and identify its equality cases.  A
-harness may falsify a proposed lemma or certify a finite arithmetic residue
-left by a proof, but it must not turn a bounded catalogue search into the
-conclusion.  Failed directions should also be dualized: for example, after
-the lower fixed-point-ratio route fails, study the reciprocal quotients
-along the normalizer tower rather than trying a slightly weaker ratio bound.
+### Harness discipline
+
+A harness may falsify a proposed lemma or certify a finite arithmetic
+residue left by a proof, but it must not turn a bounded catalogue search
+into the conclusion.  Failed directions should also be dualized: for
+example, after the lower fixed-point-ratio route fails, study the
+reciprocal quotients along the normalizer tower rather than trying a
+slightly weaker ratio bound.
+
+Expect the key result to arrive sideways.  The Alpöge--Furman agent E2 was
+launched to bound an index from above and found the theorem because the
+dual was non-vacuous.  For the present problem, the sideways move may be a
+uniform spectral theorem that kills all infinite arithmetic families at
+once, rather than chasing them individually.
