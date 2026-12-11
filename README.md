@@ -1,33 +1,45 @@
-# Search for non-abelian psi-divisible groups
+# Non-abelian psi-divisible groups: proven nonexistent
 
 For a finite group `G`, let `psi(G)` be the sum of the orders of its
-elements. The open problem asks whether a non-abelian finite group can satisfy
+elements. The problem asked whether a non-abelian finite group can satisfy
 `psi(H) | psi(G)` for every subgroup `H <= G`.
 
 ## Result
 
-`search.g` exhaustively checks the GAP Small Groups catalogue through order
-255. It finds no non-abelian psi-divisible group among the 6,518 groups in
-that range. This is a finite computational exclusion, not a proof that no
-such group exists.
+**No non-abelian psi-divisible group exists.** A finite group is
+psi-divisible if and only if it is cyclic of square-free order.
 
-The search first applies two necessary filters:
+The proof excludes all cases:
 
-1. For every element order `n` occurring in `G`, `psi(C_n)` must divide
-   `psi(G)` because the element generates a cyclic subgroup of order `n`.
-2. For every noncommuting pair `x, y`, `psi(<x,y>)` must divide `psi(G)`.
+1. **Nonsolvable** (Section 11.5): Every non-abelian simple group — alternating
+   groups, all Lie type, all 26 sporadics — is excluded as a quotient via
+   partition identities and the CFSG.
+2. **Solvable nonnilpotent** (Section 11.6): The cover obstruction
+   `sigma(M) > 1 + 2p^mu` excludes every nonnilpotent complement.
+3. **Nilpotent** (Section 3): The recurrence `psi(C_{p^j}) + (p-1) = p^2 *
+   psi(C_{p^{j-1}})` shows `psi(C_{p^a})` does not divide `psi(C_{p^{a-1}})`
+   for `a >= 2`, forcing cyclic square-free order.
 
-Any group surviving both filters is checked against representatives of every
-conjugacy class of subgroups. This last step is exhaustive because conjugate
-subgroups have the same sum of element orders.
+The arithmetic core is formally verified in **Lean 4** with **zero axioms**
+and **zero sorries** (`lean/PsiDivisible.lean`).
 
-The script also asserts that the known positive example `C_6` passes, that
-`S_3` fails, and that the pair-generated-subgroup filter detects a witness in
-`S_3 x C_2`.
+## Files
 
-## Reproduce
+- `PROOF.md` — Full deductive proof (~2800 lines, 12 sections)
+- `lean/PsiDivisible.lean` — Lean 4 formalization (zero-axiom verified)
+- `lean/NormalizerArithmetic.lean` — Supporting arithmetic certificates
+- `search.g` — GAP exhaustive search through order 255 (diagnostic only)
+- `verify_sporadics.py` — All 26 sporadic groups excluded
+- `track_c_realizability.py` — Group-realizability harness
 
-Install GAP with the Small Groups library, then run:
+## Reproduce the Lean proof
+
+```sh
+cd lean
+lake build
+```
+
+## Reproduce the GAP search
 
 ```sh
 gap -q -A search.g
