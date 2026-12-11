@@ -1,9 +1,12 @@
 name = "psiDivisible"
 version = "0.1.0"
-defaultTargets = ["NormalizerArithmetic", "PsiDivisible"]
+defaultTargets = ["NormalizerArithmetic", "PsiDivisible", "GroupTheory"]
 
 [[lean_lib]]
 name = "NormalizerArithmetic"
 
 [[lean_lib]]
 name = "PsiDivisible"
+
+[[lean_lib]]
+name = "GroupTheory"

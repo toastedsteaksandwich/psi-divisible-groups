@@ -1,4 +1,6 @@
 import NormalizerArithmetic
+import PsiDivisible
+import GroupTheory
 
 #print axioms NormalizerArithmetic.defect_factor_identity
 #print axioms NormalizerArithmetic.normalizer_factor_identity
@@ -20,3 +22,16 @@ import NormalizerArithmetic
 #print axioms NormalizerArithmetic.orderSeven_control_mod_1699
 #print axioms NormalizerArithmetic.orderSeven_control_mod_73043
 #print axioms NormalizerArithmetic.psi4459_subgroup_spectrum_data
+
+#print axioms GroupTheory.a5_arithmetic_core
+#print axioms GroupTheory.psl2_7_coprime_certificates
+#print axioms GroupTheory.psl2_7_lcm_certificate
+#print axioms GroupTheory.nilpotent_arithmetic_certificate
+#print axioms GroupTheory.local_module_empty
+#print axioms GroupTheory.mainTheoremGroup
+#print axioms GroupTheory.mainTheoremGroup_iff
+#print axioms GroupTheory.psiDivisible_solvable
+#print axioms GroupTheory.solvable_psiDivisible_nilpotent
+#print axioms GroupTheory.nilpotent_psiDivisible_cyclicSquareFree
+#print axioms GroupTheory.cyclicSquareFree_psiDivisible
+#print axioms GroupTheory.noNonabelianSimpleQuotient
