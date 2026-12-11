@@ -11,6 +11,11 @@ import NormalizerArithmetic
 #print axioms NormalizerArithmetic.oddCongruentOne_oddModulus_lowerBound
 #print axioms NormalizerArithmetic.affineCover_arithmetic_bound
 #print axioms NormalizerArithmetic.affineHall_defect_identity
+#print axioms NormalizerArithmetic.affineRank_finite_residue
+#print axioms NormalizerArithmetic.affineFour_prime_bound
+#print axioms NormalizerArithmetic.affineFive_prime_bound
+#print axioms NormalizerArithmetic.affineFinal_witness
+#print axioms NormalizerArithmetic.primeComplement_remainder
 #print axioms NormalizerArithmetic.orderSeven_control_data
 #print axioms NormalizerArithmetic.orderSeven_control_mod_1699
 #print axioms NormalizerArithmetic.orderSeven_control_mod_73043

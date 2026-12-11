@@ -286,4 +286,65 @@ theorem affineHall_defect_identity
     A * B - T = (p - 1) * D - (p - 1) * B := hsub
     _ = (p - 1) * (D - B) := by rw [Nat.mul_sub]
 
+/-- The lcm of the element-order sums of all subspace dimensions through d. -/
+def affineSubspaceLcm (p : Nat) : Nat → Nat
+  | 0 => 1
+  | d + 1 => Nat.lcm (affineSubspaceLcm p d) (p ^ (d + 2) - p + 1)
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 1000000 in
+/-- The bounded arithmetic residue of the six-subspace argument in Section 7. -/
+theorem affineRank_finite_residue :
+    ((List.range' 6 13).flatMap fun d =>
+      let bases := (List.range' 2 728).takeWhile fun p => p ^ (2 * d - 9) < 387572850
+      let survivors := bases.filter fun p => affineSubspaceLcm p d < p ^ (4 * d)
+      survivors.map fun p => (p, d)) = [(2, 6), (2, 7), (2, 8), (2, 9)] := by
+  decide +kernel
+
+/-- The finite-characteristic cutoffs from the three rank-four alternatives. -/
+theorem affineFour_prime_bound (p : Nat)
+    (h : p ^ 5 < 25920 ∨ p * (p - 1) < 24 ∨ p ^ 4 < 7200) : p < 11 := by
+  apply Nat.lt_of_not_ge
+  intro hp
+  have h5 := Nat.pow_le_pow_left hp 5
+  have h4 := Nat.pow_le_pow_left hp 4
+  have hprod := Nat.mul_le_mul hp (show 10 ≤ p - 1 by omega)
+  rcases h with h | h | h <;> omega
+
+/-- The finite-characteristic cutoffs from the two rank-five alternatives. -/
+theorem affineFive_prime_bound (p : Nat)
+    (h : p ^ 9 < 63 * 25920 ∨ p ^ 4 * (p - 1) < 63 * 120) : p < 7 := by
+  apply Nat.lt_of_not_ge
+  intro hp
+  have h9 := Nat.pow_le_pow_left hp 9
+  have hprod := Nat.mul_le_mul (Nat.pow_le_pow_left hp 4) (show 6 ≤ p - 1 by omega)
+  rcases h with h | h <;> omega
+
+/-- A translation line witnesses failure for the last primitive group. -/
+theorem affineFinal_witness : 1 + (3 - 1) * 3 = 7 ∧ 524023 % 7 = 3 := by decide
+
+/-- An exact subgroup quotient cannot leave a positive remainder smaller than
+FB in the equation FB*r = y*(m*FB+L) of Section 9. -/
+theorem primeComplement_remainder (FB r y m L : Nat)
+    (hpos : 0 < y * L) (hsmall : y * L < FB)
+    (heq : FB * r = y * (m * FB + L)) : False := by
+  have hdiv : FB ∣ y * (m * FB) := ⟨y * m, by
+    rw [Nat.mul_comm m FB, ← Nat.mul_assoc, Nat.mul_comm y FB, Nat.mul_assoc]
+  ⟩
+  obtain ⟨z, hz⟩ := hdiv
+  have key : FB * r = FB * z + y * L := by
+    calc
+      FB * r = y * (m * FB + L) := heq
+      _ = y * (m * FB) + y * L := by rw [Nat.mul_add]
+      _ = FB * z + y * L := by rw [hz]
+  have hle : FB * z <= FB * r := by
+    calc
+      FB * z <= FB * z + y * L := Nat.le_add_right _ _
+      _ = FB * r := key.symm
+  have hsub : FB * (r - z) = y * L := by
+    rw [Nat.mul_sub]
+    omega
+  have hdvd : FB ∣ y * L := ⟨r - z, hsub.symm⟩
+  exact (Nat.not_le_of_gt hsmall) (Nat.le_of_dvd hpos hdvd)
+
 end NormalizerArithmetic
